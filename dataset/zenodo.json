@@ -1,0 +1,11 @@
+{
+  "title": "AI crawler access of software brand websites (2026-12-03)",
+  "upload_type": "dataset",
+  "description": "robots.txt access of 17 documented AI answer, search and training crawlers to the homepages of 103 software brand websites in 25 categories, collected on 2026-12-03 with the free AI Crawler Access Check (https://ai-crawler-check.lasto.workers.dev). 1 of 103 sites blocks AI answer and search crawlers from its homepage; 4 of 103 block at least one crawler or opt-out token. Snapshot, robots.txt for the path / only. CC BY 4.0.",
+  "creators": [{"name": "AnswerRank team"}],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": ["robots.txt", "AI crawlers", "generative engine optimization", "web crawling"],
+  "publication_date": "2026-12-03",
+  "related_identifiers": [{"relation": "isSupplementTo", "identifier": "https://ai-crawler-check.lasto.workers.dev/data", "scheme": "url"}]
+}
