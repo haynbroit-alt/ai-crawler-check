@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "AI crawler access of software brand websites (2026-12-03)"
+type: dataset
+authors:
+  - name: "AnswerRank team"
+date-released: 2026-12-03
+license: CC-BY-4.0
+url: "https://ai-crawler-check.lasto.workers.dev/data"

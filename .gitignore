@@ -1,0 +1,7 @@
+bundle/
+node_modules/
+.dev.vars
+*.bak
+*.bak-*
+.env
+.env.*
