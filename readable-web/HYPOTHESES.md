@@ -13,7 +13,7 @@ Rules we hold ourselves to:
 - A refuted hypothesis stays in this file. We do not delete it or rewrite it.
 - Thresholds are decision rules chosen in advance. They are not forecasts and they are not results.
 
-First written: 2026-12-05, 00:35 Europe/Paris. Nothing in this project was live at that time,
+First written: 2026-12-05, 00:32 Europe/Paris (time of the first commit of this file). Nothing in this project was live at that time,
 and no robots.txt of the Atlas had been collected.
 
 ## Why this project exists
