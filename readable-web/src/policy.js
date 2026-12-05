@@ -1,13 +1,21 @@
 // AI Policy Builder: turns three yes/no choices into robots.txt lines, merges them with an
 // existing robots.txt without rewriting the owner's lines, and checks the result with the same
 // parser the Atlas uses.
-import { parseRobots, verdictFor, summarize, USAGE_TOKEN_TRAINING } from "./robots.js";
+import { parseRobots, verdictFor, summarize, splitLine, USAGE_TOKEN_TRAINING } from "./robots.js";
 import { TRAINING_TOKENS, ANSWER_TOKENS, USER_TOKENS, BY_TOKEN } from "./bots.js";
 
 export const BEGIN = "# >>> AI policy written with Readable Web";
 export const END = "# <<< end of AI policy";
 
-const bool = (v, dflt) => (v === undefined || v === null || v === "" ? dflt : v === true || v === "yes" || v === "y" || v === "1" || v === "true" || v === 1);
+const bool = (v, dflt) => {
+  if (v === undefined || v === null || v === "") return dflt;
+  if (v === true || v === 1) return true;
+  if (v === false || v === 0) return false;
+  const s = String(v).trim().toLowerCase();
+  if (["yes", "y", "1", "true", "on", "allow"].includes(s)) return true;
+  if (["no", "n", "0", "false", "off", "block"].includes(s)) return false;
+  return dflt;
+};
 
 export function normalizeChoices(input = {}) {
   return {
@@ -79,11 +87,9 @@ function conflictingLines(existing, token, wantAllowed) {
   let agents = [];
   let inRun = false;
   existing.split("\n").forEach((raw, i) => {
-    const line = raw.replace(/#.*$/, "").trim();
-    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
-    if (!m) return;
-    const key = m[1].toLowerCase();
-    const val = m[2].trim();
+    const kv = splitLine(raw);
+    if (!kv) return;
+    const [key, val] = kv;
     if (key === "user-agent") { if (!inRun) agents = []; agents.push(val.toLowerCase()); inRun = true; return; }
     if (key !== "allow" && key !== "disallow") return;
     inRun = false;
@@ -101,7 +107,16 @@ export function buildPolicy(input = {}, { date = new Date().toISOString().slice(
   const hadExisting = typeof input.existing === "string" && input.existing.trim() !== "";
   const existing = hadExisting ? stripOwnBlock(input.existing.slice(0, 200000)) : "";
   const block = policyBlock(choices, date);
-  const robots_txt = (existing ? existing + "\n\n" : "") + block;
+  // If the owner's file ends inside a group that has no Allow or Disallow line yet, our first
+  // User-agent line would join that group. An empty "Disallow:" closes it without changing its meaning.
+  let closer = "";
+  if (existing) {
+    const tail = existing.split(/\r\n|\r|\n/).map(splitLine).filter(Boolean);
+    let open = false;
+    for (const [k] of tail) { if (k === "user-agent") open = true; else if (k === "allow" || k === "disallow") open = false; }
+    if (open) closer = "\nDisallow:";
+  }
+  const robots_txt = (existing ? existing + closer + "\n\n" : "") + block;
 
   const parsed = parseRobots(robots_txt);
   const checks = expectations(choices).map((e) => {
@@ -126,7 +141,9 @@ export function buildPolicy(input = {}, { date = new Date().toISOString().slice(
   let untouched = true;
   if (existing) {
     const before = parseRobots(existing);
-    for (const probe of ["googlebot", "bingbot", "some-other-bot"]) {
+    const named = [...new Set(before.groups.flatMap((g) => g.agents))].filter((a) => a !== "*").slice(0, 200);
+    const ours = new Set(expectations(choices).map((e) => e.token.toLowerCase()));
+    for (const probe of ["googlebot", "bingbot", "some-other-bot", ...named.filter((a) => !ours.has(a))]) {
       for (const path of ["/", "/a/b"]) if (verdictFor(before, probe, path).allowed !== verdictFor(parsed, probe, path).allowed) untouched = false;
     }
   }

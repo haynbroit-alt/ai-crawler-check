@@ -135,3 +135,32 @@ prepared here; publishing is done by a human.
 ## Results
 
 None yet. Results are appended below, each with its date and its source.
+
+### 2026-12-05 — Collection runs so far, and the collection quality rule
+
+Written on 2026-12-05 at 16:31 Europe/Paris, before the collection it first applies to.
+
+- **Run 47447954969** (started 00:35 Europe/Paris, one runner, 48 connections). Stopped by the
+  60-minute job limit after 17,000 of 17,422 origins. Nothing was saved. Its log shows about
+  10.6% network errors at that point. Its user agent contained the address of this repository;
+  later runs use a generic name.
+- **Run 47480353663** (05:46 to 06:46 Europe/Paris, one runner, 96 connections). Finished, but the
+  runner lost its network: from about 06:16 every request ended in a connection timeout. 11,809
+  of 17,422 origins (67.8%) gave a network error. The raw file, its checksum and the verdicts it
+  would give are kept unchanged in `data/raw-refused/` so that anyone can check them. They are
+  **not** used: the sites that failed are the ones read last, not a random sample.
+- **Quality rule** (from now on, for every collection): a collection is used only if at most 20%
+  of origins give a network error. The rule looks at the network, never at the results. It is
+  enforced in `scripts/aggregate.mjs`. The verdicts of A1–A6 will be those of the first
+  collection that passes it.
+- To make that likely, collections now run on 4 machines in parallel (32 connections each) and
+  retry once, slowly, the origins that gave a network error.
+
+Changes to how a reading is classed, made at the same time and before that collection, after an
+independent review of the code (not after looking at results):
+
+- A robots.txt answered with a 4xx code other than 401, 403 or 429 now counts as "everything
+  allowed", as RFC 9309 says. 401, 403 and 429 stay "cannot tell", because they often mean that
+  our reader was refused, not that crawlers are.
+- An HTML page served at /robots.txt now counts as "cannot tell" (it is often a block or challenge
+  page shown to our reader). A real robots.txt served with an HTML content type is now read.

@@ -24,11 +24,32 @@ async function readCapped(res, cap) {
   return new TextDecoder("utf-8").decode(buf);
 }
 
+// A redirect is followed only to another public https address on the default port, with no user
+// name, and at most 5 times: the check can never be pointed at a private or arbitrary address.
+function safeNext(location, base) {
+  let u;
+  try { u = new URL(location, base); } catch { return null; }
+  if (u.protocol !== "https:" || u.port || u.username || u.password) return null;
+  if (normalizeHost(u.hostname) !== u.hostname.toLowerCase().replace(/\.$/, "")) return null;
+  return u.href;
+}
+
 async function get(fetchImpl, url, cap, timeoutMs) {
+  const signal = AbortSignal.timeout(timeoutMs);
   try {
-    const res = await fetchImpl(url, { redirect: "follow", signal: AbortSignal.timeout(timeoutMs), headers: { "user-agent": LIVE_UA, accept: "text/plain,*/*;q=0.5" } });
-    const text = await readCapped(res, cap);
-    return { status: res.status, url: res.url || url, contentType: res.headers.get("content-type") || "", text };
+    let current = url;
+    for (let hop = 0; ; hop++) {
+      const res = await fetchImpl(current, { redirect: "manual", signal, headers: { "user-agent": LIVE_UA, accept: "text/plain,*/*;q=0.5" } });
+      if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
+        try { await res.body?.cancel(); } catch {}
+        const next = hop < 5 ? safeNext(res.headers.get("location"), current) : null;
+        if (!next) return { status: null, error: "redirect refused" };
+        current = next;
+        continue;
+      }
+      const text = await readCapped(res, cap);
+      return { status: res.status, url: current, contentType: res.headers.get("content-type") || "", text };
+    }
   } catch (e) {
     return { status: null, error: e && e.name === "TimeoutError" ? "timeout" : "network error" };
   }
@@ -37,14 +58,14 @@ async function get(fetchImpl, url, cap, timeoutMs) {
 const READING = {
   parsed: "robots.txt was read.",
   no_file: "There is no robots.txt (the site answered that the file does not exist). Crawlers treat that as: everything is allowed.",
-  html_not_robots: "The address /robots.txt returns a web page, not a robots.txt file. Crawlers find no rules in it, so everything is allowed.",
+  html_not_robots: "The address /robots.txt returns a web page, not a robots.txt file. It may be a page shown only to our reader (a block or a challenge), so we cannot tell what crawlers are told.",
   access_denied: "The site refused to give us its robots.txt (access denied or rate limited). We cannot tell what crawlers are told.",
-  other_4xx: "The site answered with an error for /robots.txt. We cannot tell what crawlers are told.",
+  other_4xx: "The site answered /robots.txt with a client error (4xx). Under the robots.txt standard (RFC 9309), crawlers then treat everything as allowed.",
   server_error: "The site answered with a server error for /robots.txt. Crawlers usually treat that as: do not crawl for now.",
-  network_error: "We could not reach the site (no answer in time, or the connection failed).",
+  network_error: "We could not reach the site (no answer in time, the connection failed, or a redirect went to an address we do not follow).",
 };
 
-export async function liveCheck(input, { fetchImpl = fetch, path = "/", now = () => new Date() } = {}) {
+export async function liveCheck(input, { fetchImpl = fetch, path = "/", now = () => new Date(), keepText = false } = {}) {
   const host = normalizeHost(input);
   if (!host) return { error: "invalid_site", message: "Give a public domain name, for example: wikipedia.org" };
   const origin = `https://${host}`;
@@ -67,6 +88,7 @@ export async function liveCheck(input, { fetchImpl = fetch, path = "/", now = ()
     llms_txt: llms,
   };
   if (isDefinite(reading)) Object.assign(out, explainRobots(reading === "parsed" ? rb.text : "", { path }));
+  if (keepText && reading === "parsed") out.robots_text = rb.text;
   return out;
 }
 

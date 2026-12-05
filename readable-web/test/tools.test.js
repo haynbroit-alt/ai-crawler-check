@@ -102,7 +102,52 @@ test("Live check: never guesses when the site refuses, fails or times out", asyn
   assert.equal(none.by_role.training.state, "open");
   const html = await liveCheck("html.example.org", { fetchImpl: t.env.__fetch });
   assert.equal(html.reading, "html_not_robots");
-  assert.equal(html.definite, true);
+  assert.equal(html.definite, false, "an HTML page may be a block page shown to our reader");
+});
+
+test("Live check: RFC 9309 readings for other 4xx answers and for robots.txt served as text/html", async () => {
+  const t = makeEnv({ sites: {
+    "gone.example.org": { "/robots.txt": { status: 451 } },
+    "typed.example.org": { "/robots.txt": { body: "User-agent: *\nDisallow: /\n", type: "text/html; charset=utf-8" } },
+  } });
+  const gone = await liveCheck("gone.example.org", { fetchImpl: t.env.__fetch });
+  assert.equal(gone.reading, "other_4xx");
+  assert.equal(gone.definite, true);
+  assert.equal(gone.by_role.training.state, "open");
+  const typed = await liveCheck("typed.example.org", { fetchImpl: t.env.__fetch });
+  assert.equal(typed.reading, "parsed", "decided on the body, not the content type");
+  assert.equal(typed.by_role.training.state, "closed");
+});
+
+test("Live check: redirects are followed only to public https addresses", async () => {
+  const t = makeEnv({ sites: {
+    "moved.example.org": { "/robots.txt": { status: 301, location: "https://www.moved.example.org/robots.txt" } },
+    "www.moved.example.org": { "/robots.txt": { body: "User-agent: GPTBot\nDisallow: /\n" } },
+    "evil.example.org": { "/robots.txt": { status: 302, location: "http://10.0.0.5:8080/internal/status?x=1" } },
+    "evil2.example.org": { "/robots.txt": { status: 302, location: "https://127.0.0.1.nip.io/robots.txt" } },
+    "loop.example.org": { "/robots.txt": { status: 302, location: "/robots.txt" } },
+  } });
+  const ok = await liveCheck("moved.example.org", { fetchImpl: t.env.__fetch });
+  assert.equal(ok.reading, "parsed");
+  assert.equal(ok.redirected_to_host, "www.moved.example.org");
+  for (const h of ["evil.example.org", "evil2.example.org", "loop.example.org"]) {
+    const r = await liveCheck(h, { fetchImpl: t.env.__fetch });
+    assert.equal(r.reading, "network_error", h);
+    assert.equal(r.definite, false);
+  }
+  assert.ok(!t.calls.some((c) => /10\.0\.0\.5|127\.0\.0\.1/.test(c.url)), "no request to a private address");
+  assert.ok(t.calls.filter((c) => c.url.includes("loop.example.org/robots.txt")).length <= 6, "at most 5 redirects followed");
+});
+
+test("Parser: hostile lines cost linear time", async () => {
+  const { parseRobots, summarize } = await import("../src/robots.js");
+  const { buildPolicy } = await import("../src/policy.js");
+  const t0 = Date.now();
+  parseRobots("#".repeat(160000) + "\u2028x");
+  summarize("#".repeat(160000) + "\u2028x\nUser-agent: *\nDisallow: /" + "*a".repeat(3000) + "\n");
+  buildPolicy({ training: "no", existing: "#".repeat(80000) + "\u2028x" });
+  explainRobots("User-agent: *\n" + ("Disallow: /*" + "a".repeat(70) + "b\n").repeat(1300), { path: "/" + "a".repeat(499) });
+  assert.ok(Date.now() - t0 < 2000, `took ${Date.now() - t0} ms`);
 });
 
 test("Live check: refuses addresses that are not public domain names", async () => {

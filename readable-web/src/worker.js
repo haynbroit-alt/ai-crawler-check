@@ -6,6 +6,8 @@ import results from "../data/results-first-collection.json" with { type: "json" 
 import * as P from "./pages.js";
 import { buildPolicy } from "./policy.js";
 import { normalizeHost } from "./robots.js";
+import { explainRobots } from "./explain.js";
+import { readBodyCapped, TooLarge } from "./body.js";
 import { liveCheck, atlasLookup } from "./check.js";
 import { identify } from "./identify.js";
 import { labReport } from "./lab.js";
@@ -79,17 +81,17 @@ const text = (body, { status = 200, type = "text/plain; charset=utf-8", cache = 
 const redirect = (to, status = 302) => new Response(null, { status, headers: { location: to, "cache-control": "no-store" } });
 const apiError = (message, status = 400, error = "invalid_input") => json({ error, message }, { status });
 
+// Our own forms post application/x-www-form-urlencoded. Anything else is refused as invalid input.
 async function readForm(request) {
-  const len = Number(request.headers.get("content-length") || 0);
-  if (len > MAX_BODY) throw new InputError("The text is too long (limit: 300 KB).");
-  const fd = await request.formData();
+  const ct = (request.headers.get("content-type") || "").toLowerCase();
+  if (!ct.startsWith("application/x-www-form-urlencoded")) throw new InputError("Send the form as application/x-www-form-urlencoded.");
+  const t = await readBodyCapped(request, MAX_BODY * 3);
   const o = {};
-  for (const [k, v] of fd) if (typeof v === "string") o[k] = v.slice(0, MAX_BODY);
+  for (const [k, v] of new URLSearchParams(t)) { if (v.length > MAX_BODY) throw new TooLarge("The text is too long (limit: 300 KB)."); o[k] = v; }
   return o;
 }
 async function readJson(request) {
-  const t = await request.text();
-  if (t.length > 600000) throw new InputError("The request body is too large.");
+  const t = await readBodyCapped(request, 600000);
   let v;
   try { v = JSON.parse(t); } catch { throw new InputError("The request body must be JSON."); }
   if (!v || typeof v !== "object" || Array.isArray(v)) throw new InputError("The request body must be a JSON object.");
@@ -97,15 +99,21 @@ async function readJson(request) {
 }
 
 // A live check is cached for five minutes, so that repeated requests do not hit the same site.
+// The cache key is the host alone: asking for another path never triggers a new request to the
+// site. The robots.txt text is kept in the cache entry and the path is evaluated here.
 async function cachedLiveCheck(site, path, ctx, fetchImpl) {
   const host = normalizeHost(site);
   if (!host) return liveCheck(site, { fetchImpl });
-  const key = new Request(`https://live-check.invalid/${host}?p=${encodeURIComponent(path || "/")}`);
-  let cache = null;
-  try { cache = caches.default; const hit = await cache.match(key); if (hit) return await hit.json(); } catch {}
-  const r = await liveCheck(host, { path, fetchImpl });
-  if (cache && !r.error) { const put = cache.put(key, new Response(JSON.stringify(r), { headers: { "content-type": "application/json", "cache-control": "max-age=300" } })).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(put); }
-  return r;
+  const key = new Request(`https://live-check.invalid/${host}`);
+  let cache = null, base = null;
+  try { cache = caches.default; const hit = await cache.match(key); if (hit) base = await hit.json(); } catch {}
+  if (!base) {
+    base = await liveCheck(host, { fetchImpl, keepText: true });
+    if (cache && !base.error) { const put = cache.put(key, new Response(JSON.stringify(base), { headers: { "content-type": "application/json", "cache-control": "max-age=300" } })).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(put); }
+  }
+  const { robots_text, ...out } = base;
+  if (out.definite && path && path !== "/") Object.assign(out, explainRobots(robots_text || "", { path }));
+  return out;
 }
 
 function ownRobots(origin) {
@@ -121,7 +129,8 @@ function sitemap(origin) {
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
   const origin = url.origin;
-  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : "/";
+  let path = url.pathname;
+  while (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
   const method = request.method === "HEAD" ? "GET" : request.method;
   const x = { origin, repo: env.REPO_URL || DEFAULT_REPO, offerUrl: env.OFFER_URL || "", stats, results };
   const fetchImpl = env.__fetch || fetch;
@@ -155,6 +164,7 @@ async function handle(request, env, ctx) {
       if (tool === "get_atlas_site" && out.found === false) return json(out, { status: 404 });
       return json(out, { cache: tool === "list_bots" || tool === "get_atlas_stats" ? "public, max-age=3600" : "no-store" });
     } catch (e) {
+      if (e instanceof TooLarge) return apiError(e.message, 413, "too_large");
       if (e instanceof InputError) return apiError(e.message);
       throw e;
     }
@@ -189,7 +199,7 @@ async function handle(request, env, ctx) {
     case "/policy": {
       if (method === "POST" || url.searchParams.has("training") || url.searchParams.has("answers") || url.searchParams.has("user")) {
         let input;
-        try { input = method === "POST" ? await readForm(request) : Object.fromEntries(url.searchParams); } catch (e) { if (e instanceof InputError) return html(P.policyPage(x), { status: 413, cache: "no-store" }); throw e; }
+        try { input = method === "POST" ? await readForm(request) : Object.fromEntries(url.searchParams); } catch (e) { if (e instanceof TooLarge) return html(P.policyPage(x), { status: 413, cache: "no-store" }); if (e instanceof InputError) return html(P.policyPage(x), { status: 400, cache: "no-store" }); throw e; }
         hit("policy_build");
         return html(P.policyPage(x, { input, result: buildPolicy(input) }), { cache: "no-store" });
       }
@@ -198,7 +208,7 @@ async function handle(request, env, ctx) {
     }
     case "/bot": {
       let ua = url.searchParams.get("ua") || "";
-      if (method === "POST") { try { ua = (await readForm(request)).ua || ""; } catch (e) { if (e instanceof InputError) return html(P.botPage(x), { status: 413, cache: "no-store" }); throw e; } }
+      if (method === "POST") { try { ua = (await readForm(request)).ua || ""; } catch (e) { if (e instanceof TooLarge) return html(P.botPage(x), { status: 413, cache: "no-store" }); if (e instanceof InputError) return html(P.botPage(x), { status: 400, cache: "no-store" }); throw e; } }
       if (ua.trim()) { hit("bot_identify"); return html(P.botPage(x, { ua: ua.slice(0, 4000), result: identify(ua) }), { cache: "no-store" }); }
       hit("page_bot");
       return html(P.botPage(x));
@@ -217,7 +227,8 @@ async function handle(request, env, ctx) {
     case "/favicon.ico": return new Response(null, { status: 204, headers: { "cache-control": "public, max-age=86400" } });
     case "/go/offer": {
       if (!x.offerUrl) return html(P.notFound(x, path), { status: 404 });
-      hit("cta_offer", (url.searchParams.get("from") || "").replace(/[^a-z]/g, "").slice(0, 12));
+      const from = url.searchParams.get("from");
+      hit("cta_offer", ["check", "policy", "bot", "site", "home"].includes(from) ? from : "");
       return redirect(x.offerUrl);
     }
   }

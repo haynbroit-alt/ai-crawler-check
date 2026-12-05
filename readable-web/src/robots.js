@@ -13,6 +13,19 @@
 export const USAGE_TOKEN_TRAINING = "__usage_ai-training";
 const POLICY_PREFIX = "__usage_";
 
+// One robots.txt line as [key, value], or null. No regular expression runs on the whole line, so
+// a hostile line (very long, or full of "#") costs linear time. Lines over 8 KB are ignored.
+export function splitLine(raw) {
+  if (raw.length > 8192) return null;
+  const hash = raw.indexOf("#");
+  const line = (hash >= 0 ? raw.slice(0, hash) : raw).trim();
+  const colon = line.indexOf(":");
+  if (colon <= 0) return null;
+  const key = line.slice(0, colon).trim();
+  if (!/^[A-Za-z-]{1,40}$/.test(key)) return null;
+  return [key.toLowerCase(), line.slice(colon + 1).trim()];
+}
+
 export function parseRobots(text) {
   const groups = [];
   const sitemaps = [];
@@ -23,12 +36,9 @@ export function parseRobots(text) {
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
   for (const raw of text.split(/\r\n|\r|\n/)) {
     if (++lines > 50000) break;
-    const line = raw.replace(/#.*$/, "").trim();
-    if (!line) continue;
-    const m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
-    if (!m) continue;
-    const key = m[1].toLowerCase();
-    const val = m[2].trim();
+    const kv = splitLine(raw);
+    if (!kv) continue;
+    const [key, val] = kv;
     if (key === "user-agent") {
       if (!cur || !inAgentRun) {
         cur = { agents: [], rules: [], signals: [], usages: [] };
@@ -53,29 +63,33 @@ export function parseRobots(text) {
 
 // Does a robots.txt path pattern match a URL path? "*" matches any run of characters, a final
 // "$" anchors the end, otherwise the pattern only has to match the beginning of the path.
-// Two-pointer matching, no regular expression: the time is bounded by pattern x path, so a
-// hostile pattern cannot stall the reader.
+// No regular expression and no backtracking: the pattern is cut at each "*" and the pieces are
+// found in order with indexOf (leftmost placement is always the right one for this kind of
+// pattern), so a hostile pattern cannot stall the reader.
 export function matchPattern(pattern, path) {
   let pat = pattern;
   const anchored = pat.endsWith("$");
   if (anchored) pat = pat.slice(0, -1);
-  else pat += "*";
-  let p = 0, s = 0, star = -1, mark = 0;
-  while (s < path.length) {
-    if (p < pat.length && pat[p] === "*") { star = p++; mark = s; }
-    else if (p < pat.length && pat[p] === path[s]) { p++; s++; }
-    else if (star >= 0) { p = star + 1; s = ++mark; }
-    else return false;
+  const segs = pat.split("*");
+  if (!path.startsWith(segs[0])) return false;
+  let pos = segs[0].length;
+  if (segs.length === 1) return anchored ? path.length === pos : true;
+  for (let i = 1; i < segs.length - 1; i++) {
+    if (!segs[i]) continue;
+    const j = path.indexOf(segs[i], pos);
+    if (j < 0) return false;
+    pos = j + segs[i].length;
   }
-  while (p < pat.length && pat[p] === "*") p++;
-  return p === pat.length;
+  const last = segs[segs.length - 1];
+  if (!anchored) return last === "" || path.indexOf(last, pos) >= 0;
+  return path.length - last.length >= pos && path.endsWith(last);
 }
 
 // Longest match wins; Allow wins ties (RFC 9309 2.2.2). An empty Disallow matches nothing.
 export function evaluate(rules, path) {
   let best = null;
   for (const r of rules) {
-    if (r.path === "") continue;
+    if (r.path === "" || r.path.length > 2048) continue;
     if (!r.path.startsWith("/") && !r.path.startsWith("*")) continue;
     if (!matchPattern(r.path, path)) continue;
     const len = r.path.length;
@@ -207,8 +221,9 @@ export function verdictFromSummary(sum, token) {
 export function classifyFetch(status, contentType, bodyStart) {
   if (status === null || status === undefined) return "network_error";
   if (status >= 200 && status < 300) {
-    const ct = String(contentType || "").toLowerCase();
-    if (ct.includes("text/html") || /^\s*<(!doctype|html|head|body)/i.test(String(bodyStart || "").slice(0, 400))) return "html_not_robots";
+    // Decided on the body, not the header: some sites serve a real robots.txt as text/html, and
+    // an HTML page here is often a block or challenge page shown to our reader.
+    if (/^\s*<(!doctype|html|head|body|meta|title|script)/i.test(String(bodyStart || "").replace(/^\uFEFF/, "").slice(0, 400))) return "html_not_robots";
     return "parsed";
   }
   if (status === 404 || status === 410) return "no_file";
@@ -217,8 +232,11 @@ export function classifyFetch(status, contentType, bodyStart) {
   return "server_error";
 }
 
-// A reading is "definite" when we know what a crawler would be told: a parsed file, or no file.
-export const isDefinite = (kind) => kind === "parsed" || kind === "no_file" || kind === "html_not_robots";
+// A reading is "definite" when we know what a crawler would be told: a parsed file, no file, or
+// another 4xx answer (RFC 9309 2.3.1.3: crawlers may then crawl everything). Deliberate exception:
+// 401, 403 and 429 are not definite, because they often mean that our own reader was refused,
+// not that crawlers are. An HTML page instead of a file is not definite either, for the same reason.
+export const isDefinite = (kind) => kind === "parsed" || kind === "no_file" || kind === "other_4xx";
 
 export function normalizeHost(input) {
   if (!input || typeof input !== "string") return null;
@@ -227,6 +245,8 @@ export function normalizeHost(input) {
   s = s.split(/[/?#]/)[0];
   s = s.replace(/^[^@]*@/, "").replace(/:\d+$/, "").replace(/\.$/, "");
   if (s.length > 253 || !/^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/.test(s)) return null;
-  if (/(^|\.)(localhost|local|internal|lan|home|corp|test|invalid|example)$/.test(s)) return null;
+  if (/(^|\.)(localhost|local|localdomain|internal|lan|home|corp|test|invalid|example|arpa|onion)$/.test(s)) return null;
+  // Wildcard DNS services that map a name to any IP address, and names that embed an IPv4 address.
+  if (/(^|\.)(nip\.io|sslip\.io|xip\.io|localtest\.me|lvh\.me)$/.test(s) || /(^|[.-])\d{1,3}[.-]\d{1,3}[.-]\d{1,3}[.-]\d{1,3}([.-]|$)/.test(s)) return null;
   return s;
 }

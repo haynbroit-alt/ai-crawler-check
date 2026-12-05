@@ -23,6 +23,14 @@ const buf = fs.readFileSync(input);
 const rows = (input.endsWith(".gz") ? zlib.gunzipSync(buf) : buf).toString("utf8").trim().split("\n").map((l) => JSON.parse(l));
 const metaPath = input.replace(/\.jsonl(\.gz)?$/, ".meta.json");
 const runMeta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, "utf8")) : {};
+// Quality rule, written on 2026-12-05 before the collection it first applies to (see HYPOTHESES.md,
+// "Collection quality rule"): a collection where more than 20% of origins gave a network error is
+// not used, because the sites that failed are not a random sample. The rule looks at the network,
+// never at the results.
+const MAX_NETWORK_ERROR_SHARE = 0.2;
+const networkErrors = rows.filter((r) => r.k === "network_error").length;
+const quality = { origins: rows.length, network_errors: networkErrors, network_error_share: Math.round((networkErrors / rows.length) * 10000) / 10000, max_allowed: MAX_NETWORK_ERROR_SHARE, passed: networkErrors / rows.length <= MAX_NETWORK_ERROR_SHARE };
+if (!quality.passed) { console.error("collection refused by the quality rule:", JSON.stringify(quality)); process.exit(3); }
 const date = (input.match(/atlas-(\d{4}-\d{2}-\d{2})/) || [])[1] || runMeta.date;
 const siteMeta = JSON.parse(fs.readFileSync(`${root}data/sites-${runMeta.yyyymm || "202610"}.meta.json`, "utf8"));
 
@@ -82,17 +90,18 @@ const top_blocked_tokens = Object.entries(tokenCounts).sort((a, b) => b[1] - a[1
 // ---- Pre-registered data hypotheses (HYPOTHESES.md, block A) ----
 const T = sets.top10k;
 const pct = (a, b) => (b ? Math.round((a / b) * 10000) / 100 : null);
+const frac = (a, b) => (b ? a / b : NaN); // verdicts compare exact fractions, never rounded ones
 const gptNamed = top10k.filter((r) => (r.named || {}).gptbot === 1);
 const gptNamedAlsoSearch = gptNamed.filter((r) => state(r, "OAI-SearchBot") === "blocked").length;
 const ccShares = Object.entries(sets).filter(([k]) => k.startsWith("cc-")).map(([k, s]) => ({ set: k, label: s.label, definite: s.definite, blocked: s.bots.GPTBot.blocked, share: pct(s.bots.GPTBot.blocked, s.definite) })).sort((a, b) => b.share - a.share);
 const hi = ccShares[0], lo = ccShares[ccShares.length - 1];
 const hyp = {
-  A1: { measure: "share of top-10,000 origins with a definite reading that declare __usage_ai-training", value_pct: pct(T.usage_token.declared, T.definite), count: T.usage_token.declared, of: T.definite, verdict: pct(T.usage_token.declared, T.definite) < 1 ? "CONFIRMED" : "REFUTED" },
-  A2: { measure: "share of top-10,000 origins with a definite reading that block GPTBot from the home page", value_pct: pct(T.bots.GPTBot.blocked, T.definite), count: T.bots.GPTBot.blocked, of: T.definite, verdict: pct(T.bots.GPTBot.blocked, T.definite) > 15 ? "CONFIRMED" : "REFUTED" },
+  A1: { measure: "share of top-10,000 origins with a definite reading that declare __usage_ai-training", value_pct: pct(T.usage_token.declared, T.definite), count: T.usage_token.declared, of: T.definite, verdict: frac(T.usage_token.declared, T.definite) < 0.01 ? "CONFIRMED" : "REFUTED" },
+  A2: { measure: "share of top-10,000 origins with a definite reading that block GPTBot from the home page", value_pct: pct(T.bots.GPTBot.blocked, T.definite), count: T.bots.GPTBot.blocked, of: T.definite, verdict: frac(T.bots.GPTBot.blocked, T.definite) > 0.15 ? "CONFIRMED" : "REFUTED" },
   A3: { measure: "top-10,000 origins declaring Content-Signal vs declaring __usage_ai-training", content_signal: T.content_signal.declared, usage_token: T.usage_token.declared, verdict: T.content_signal.declared > T.usage_token.declared ? "CONFIRMED" : "REFUTED" },
-  A4: { measure: "highest and lowest share of origins blocking GPTBot among the 32 country samples", highest: hi, lowest: lo, ratio: lo && lo.share > 0 ? Math.round((hi.share / lo.share) * 100) / 100 : null, verdict: lo && (lo.share === 0 ? hi.share > 0 : hi.share / lo.share >= 3) ? "CONFIRMED" : "REFUTED" },
-  A5: { measure: "among top-10,000 origins blocking GPTBot by name, share that also block OAI-SearchBot", value_pct: pct(gptNamedAlsoSearch, gptNamed.length), count: gptNamedAlsoSearch, of: gptNamed.length, verdict: pct(gptNamedAlsoSearch, gptNamed.length) < 50 ? "CONFIRMED" : "REFUTED" },
-  A6: { measure: "share of top-10,000 origins (answering /llms.txt with a definite status) that serve a valid llms.txt", value_pct: pct(T.llms_txt.valid, T.llms_txt.checked), count: T.llms_txt.valid, of: T.llms_txt.checked, verdict: pct(T.llms_txt.valid, T.llms_txt.checked) < 10 ? "CONFIRMED" : "REFUTED" },
+  A4: { measure: "highest and lowest share of origins blocking GPTBot among the 32 country samples", highest: hi, lowest: lo, ratio: lo && lo.share > 0 ? Math.round((hi.share / lo.share) * 100) / 100 : null, verdict: lo && (lo.share === 0 ? hi.share > 0 : hi.blocked * lo.definite >= 3 * lo.blocked * hi.definite) ? "CONFIRMED" : "REFUTED" },
+  A5: { measure: "among top-10,000 origins blocking GPTBot by name, share that also block OAI-SearchBot", value_pct: pct(gptNamedAlsoSearch, gptNamed.length), count: gptNamedAlsoSearch, of: gptNamed.length, verdict: frac(gptNamedAlsoSearch, gptNamed.length) < 0.5 ? "CONFIRMED" : "REFUTED" },
+  A6: { measure: "share of top-10,000 origins (answering /llms.txt with a definite status) that serve a valid llms.txt", value_pct: pct(T.llms_txt.valid, T.llms_txt.checked), count: T.llms_txt.valid, of: T.llms_txt.checked, verdict: frac(T.llms_txt.valid, T.llms_txt.checked) < 0.1 ? "CONFIRMED" : "REFUTED" },
 };
 
 // ---- Public dataset files ----
@@ -164,7 +173,7 @@ const game = rows.filter((r) => r.sets.includes("known") && isDefinite(r.k)).map
 const paris = (iso) => (iso ? new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", dateStyle: "long", timeStyle: "short" }).format(new Date(iso)) : null);
 const stats = {
   collected: date, collected_paris: runMeta.started ? `${paris(runMeta.started)} to ${paris(runMeta.finished)} (Europe/Paris)` : date, slug, license, site_list_month: siteMeta.yyyymm, origins: rows.length,
-  run: { started: runMeta.started, finished: runMeta.finished, runner: runMeta.runner, run_id: runMeta.run_id, user_agent: runMeta.user_agent },
+  run: { started: runMeta.started, finished: runMeta.finished, runner: runMeta.runner, run_id: runMeta.run_id, user_agent: runMeta.user_agent, shards: runMeta.shards || 1 }, quality,
   sets, top_blocked_tokens, country_gptbot: ccShares, hypotheses: hyp,
   files: { csv: `/data/${slug}.csv`, about: `/data/${slug}.about.json`, csv_bytes: Buffer.byteLength(csv) },
   columns: cols,
@@ -174,6 +183,6 @@ fs.writeFileSync(`${root}data/game.json`, JSON.stringify(game) + "\n");
 // The verdicts of the pre-registered data hypotheses are those of the FIRST collection. They are
 // written once, committed, and never recomputed from later collections.
 const frozen = `${root}data/results-first-collection.json`;
-if (!fs.existsSync(frozen)) fs.writeFileSync(frozen, JSON.stringify({ collected: date, collected_paris: stats.collected_paris, run: stats.run, source_file: input.split("/").pop(), hypotheses: hyp }, null, 1) + "\n");
+if (!fs.existsSync(frozen)) fs.writeFileSync(frozen, JSON.stringify({ collected: date, collected_paris: stats.collected_paris, run: stats.run, quality, source_file: input.split("/").pop(), hypotheses: hyp }, null, 1) + "\n");
 console.log("rows", rows.length, "definite top10k", T.definite, "game items", game.length, "shards", Object.keys(shards).length);
 console.log(JSON.stringify(hyp, null, 1));

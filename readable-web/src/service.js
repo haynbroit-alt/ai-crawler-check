@@ -8,7 +8,7 @@ import { labReport } from "./lab.js";
 import { BOTS, ROLE_LABEL, SIGNALS } from "./bots.js";
 
 export class InputError extends Error {}
-const str = (v, max) => (typeof v === "string" ? v.slice(0, max) : v === undefined || v === null ? "" : String(v).slice(0, max));
+const str = (v, max) => (typeof v === "string" ? v.slice(0, max) : typeof v === "number" || typeof v === "boolean" ? String(v).slice(0, max) : "");
 
 export const TOOLS = [
   {
@@ -100,7 +100,7 @@ export async function runTool(name, args, d) {
       if (typeof a.robots_txt !== "string") throw new InputError("robots_txt is required: send the content of the file as text.");
       return explainRobots(a.robots_txt, { path: a.path });
     case "check_site": {
-      const r = d.liveCheck ? await d.liveCheck(str(a.site, 300), a.path) : await liveCheck(str(a.site, 300), { fetchImpl: d.fetchImpl, path: a.path });
+      const r = d.liveCheck ? await d.liveCheck(str(a.site, 300), str(a.path, 500) || "/") : await liveCheck(str(a.site, 300), { fetchImpl: d.fetchImpl, path: str(a.path, 500) || "/" });
       if (r.error) throw new InputError(r.message);
       const at = await atlasLookup(r.site, d.loadShard, d.stats.columns);
       r.in_atlas = Boolean(at.found);

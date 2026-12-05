@@ -90,3 +90,13 @@ test("hostile input is handled as text", () => {
   assert.equal(r.choices.user_requested_fetch, true);
   assert.ok(r.robots_txt.length < 210000);
 });
+
+test("policy block never joins the owner's last open group", async () => {
+  const r = buildPolicy({ training: "no", answers: "yes", user: "yes", existing: "User-agent: AhrefsBot\nCrawl-delay: 10\n" });
+  assert.equal(verdictFor(parseRobots(r.robots_txt), "AhrefsBot", "/").allowed, true);
+  assert.equal(r.self_check.all_ok, true);
+  const star = buildPolicy({ training: "no", existing: "User-agent: *\nCrawl-delay: 10\n" });
+  assert.equal(verdictFor(parseRobots(star.robots_txt), "Googlebot", "/").allowed, true);
+  const c = buildPolicy({ training: "Yes", answers: " NO ", user: "on" }).choices;
+  assert.deepEqual([c.ai_training, c.ai_answers_and_search, c.user_requested_fetch], [true, false, true]);
+});

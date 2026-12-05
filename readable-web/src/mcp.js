@@ -7,6 +7,7 @@
 //     carry resultType; list results carry ttlMs and cacheScope; mirrored headers are validated.
 //   - legacy requests (2024-11-05 to 2025-11-25): the initialize handshake.
 import { TOOLS, runTool, InputError } from "./service.js";
+import { readBodyCapped } from "./body.js";
 
 export const MODERN = ["2026-07-28"];
 export const LEGACY = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -118,8 +119,8 @@ export async function handleMcpHttp(request, deps, onEvent) {
   if (request.method !== "POST") return new Response(JSON.stringify(rpcError(null, -32000, "This MCP endpoint accepts POST only. Supported protocol versions: " + SUPPORTED.join(", "))), { status: 405, headers: { ...cors, allow: "POST, OPTIONS", "content-type": "application/json" } });
   let body;
   try {
-    const text = await request.text();
-    if (text.length > 600000) return send(413, rpcError(null, CODE.invalid, "Request too large"));
+    let text;
+    try { text = await readBodyCapped(request, 600000); } catch { return send(413, rpcError(null, CODE.invalid, "Request too large")); }
     body = JSON.parse(text);
   } catch {
     return send(400, rpcError(null, CODE.parse, "Parse error"));

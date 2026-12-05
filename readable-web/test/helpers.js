@@ -44,7 +44,7 @@ export function makeEnv({ sites = {}, offer = "https://offer.example/audit", db 
     const hit = site[u.pathname];
     if (!hit) return new Response("nope", { status: 404, headers: { "content-type": "text/plain" } });
     if (hit.throw) throw Object.assign(new Error(hit.throw), { name: hit.throw });
-    const res = new Response(hit.body ?? "", { status: hit.status ?? 200, headers: { "content-type": hit.type ?? "text/plain" } });
+    const res = new Response(hit.body ?? "", { status: hit.status ?? 200, headers: { "content-type": hit.type ?? "text/plain", ...(hit.location ? { location: hit.location } : {}) } });
     Object.defineProperty(res, "url", { value: hit.finalUrl ?? String(url) });
     return res;
   };

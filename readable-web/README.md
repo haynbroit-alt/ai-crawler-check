@@ -87,3 +87,9 @@ the Atlas every Monday and commits the new files, which triggers a new deploymen
 
 A `robots.txt` states what a site asks of crawlers. Nothing here proves what a crawler does, and
 nothing here is legal advice.
+
+## Collection quality rule
+
+A collection is used only if at most 20% of origins give a network error (`scripts/aggregate.mjs`
+refuses it otherwise, and the workflow commits nothing). Refused collections are kept, unchanged,
+in `data/raw-refused/`, with the reason in `HYPOTHESES.md`.

@@ -13,5 +13,7 @@
   "vars": {
     "OFFER_URL": "https://answerrank.lasto.workers.dev/get-your-audit"
   },
-  "observability": { "enabled": true }
+  // Invocation logs are off: they would store each request URL, which can hold the site a visitor
+  // checked. Only errors written by the code (no URL, no input) are kept.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
 }
