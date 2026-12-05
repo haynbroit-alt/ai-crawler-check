@@ -7,7 +7,8 @@ import { summarize, classifyFetch } from "../src/robots.js";
 
 const [, , yyyymm = "202610", limitArg] = process.argv;
 const root = new URL("..", import.meta.url).pathname;
-const UA = "ReadableWebAtlas/1.0 (open research on robots.txt; +https://github.com/haynbroit-alt/ai-crawler-check)";
+// A generic client name: it says what the request is, and carries no personal contact detail.
+const UA = "ReadableWebAtlas/1.0 (open research on robots.txt)";
 const CONCURRENCY = Number(process.env.ATLAS_CONCURRENCY || 48);
 const TIMEOUT_MS = 12000;
 

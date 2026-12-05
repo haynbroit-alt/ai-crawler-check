@@ -51,11 +51,24 @@ export function parseRobots(text) {
   return { groups, sitemaps };
 }
 
-function patternToRegex(p) {
-  const anchored = p.endsWith("$");
-  if (anchored) p = p.slice(0, -1);
-  const body = p.split("*").map((s) => s.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*");
-  return new RegExp("^" + body + (anchored ? "$" : ""));
+// Does a robots.txt path pattern match a URL path? "*" matches any run of characters, a final
+// "$" anchors the end, otherwise the pattern only has to match the beginning of the path.
+// Two-pointer matching, no regular expression: the time is bounded by pattern x path, so a
+// hostile pattern cannot stall the reader.
+export function matchPattern(pattern, path) {
+  let pat = pattern;
+  const anchored = pat.endsWith("$");
+  if (anchored) pat = pat.slice(0, -1);
+  else pat += "*";
+  let p = 0, s = 0, star = -1, mark = 0;
+  while (s < path.length) {
+    if (p < pat.length && pat[p] === "*") { star = p++; mark = s; }
+    else if (p < pat.length && pat[p] === path[s]) { p++; s++; }
+    else if (star >= 0) { p = star + 1; s = ++mark; }
+    else return false;
+  }
+  while (p < pat.length && pat[p] === "*") p++;
+  return p === pat.length;
 }
 
 // Longest match wins; Allow wins ties (RFC 9309 2.2.2). An empty Disallow matches nothing.
@@ -64,9 +77,7 @@ export function evaluate(rules, path) {
   for (const r of rules) {
     if (r.path === "") continue;
     if (!r.path.startsWith("/") && !r.path.startsWith("*")) continue;
-    let re;
-    try { re = patternToRegex(r.path); } catch { continue; }
-    if (!re.test(path)) continue;
+    if (!matchPattern(r.path, path)) continue;
     const len = r.path.length;
     if (!best || len > best.len || (len === best.len && r.type === "allow")) best = { len, type: r.type, path: r.path };
   }

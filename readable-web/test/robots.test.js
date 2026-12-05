@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseRobots, evaluate, groupFor, verdictFor, summarize, verdictFromSummary, parseContentSignal, parseContentUsage, classifyFetch, normalizeHost } from "../src/robots.js";
+import { matchPattern, parseRobots, evaluate, groupFor, verdictFor, summarize, verdictFromSummary, parseContentSignal, parseContentUsage, classifyFetch, normalizeHost } from "../src/robots.js";
 
 test("RFC 9309: named group beats star, longest match, allow wins ties", () => {
   const p = parseRobots("User-agent: *\nDisallow: /private/\n\nUser-agent: GPTBot\nDisallow: /\nAllow: /press/\n");
@@ -102,4 +102,16 @@ test("fetch classes and host normalization", () => {
   assert.equal(normalizeHost("127.0.0.1"), null);
   assert.equal(normalizeHost("a.internal"), null);
   assert.equal(normalizeHost("<script>"), null);
+});
+
+test("path patterns: same answers as RFC 9309 examples, and hostile patterns finish fast", () => {
+  const yes = [["/", "/"], ["/", "/a/b"], ["/fish", "/fish.html"], ["/fish", "/fishheads/yummy.html"], ["/fish*", "/fish"], ["/fish/", "/fish/salmon.htm"], ["/*.php", "/index.php"], ["/*.php", "/folder/filename.php?parameters"], ["/*.php$", "/filename.php"], ["/fish*.php", "/fishheads/catfish.php?parameters"], ["*", "/anything"], ["/$", "/"], ["/a*b*c$", "/a-x-b-y-c"]];
+  const no = [["/fish", "/Fish.asp"], ["/fish", "/catfish"], ["/fish/", "/fish"], ["/fish/", "/fish.html"], ["/*.php", "/windows.PHP"], ["/*.php$", "/filename.php?parameters"], ["/*.php$", "/filename.php/"], ["/$", "/a"], ["/a*b*c$", "/a-x-b-y-c-d"]];
+  for (const [p, s] of yes) assert.equal(matchPattern(p, s), true, `${p} should match ${s}`);
+  for (const [p, s] of no) assert.equal(matchPattern(p, s), false, `${p} should not match ${s}`);
+  const evil = "/" + "*a".repeat(40) + "*b";
+  const t0 = performance.now();
+  assert.equal(matchPattern(evil, "/" + "a".repeat(5000)), false);
+  assert.equal(evaluate([{ type: "disallow", path: evil + "$" }], "/" + "a".repeat(5000)).allowed, true);
+  assert.ok(performance.now() - t0 < 200, "a pattern built to stall a regular expression is answered in milliseconds");
 });
