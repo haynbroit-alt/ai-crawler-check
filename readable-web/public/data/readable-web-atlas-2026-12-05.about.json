@@ -1,0 +1,229 @@
+{
+ "name": "Readable Web Atlas",
+ "collected": "2026-12-05",
+ "license": "CC BY-SA 4.0",
+ "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "cite_as": "Readable Web Atlas, collection of 2026-12-05, https://github.com/haynbroit-alt/ai-crawler-check",
+ "site_list": {
+  "source": "Chrome UX Report (CrUX) popularity rank, as cached by https://github.com/zakird/crux-top-lists",
+  "source_file": "data/global/202610.csv.gz",
+  "source_sha256": "410165bb4a6bdb735adbb0d317280dff21ad7555ea35016d0ae8d72c5ad14911",
+  "yyyymm": "202610",
+  "rule": "All https origins with rank <= 10000 (top10k; rank <= 1000 also tagged top1k). For each country or sector suffix, the https origins with rank <= 100000 ending in that suffix, ordered by rank bucket then by SHA-256 of the origin, first 300. Known sites: fixed list in src/samples.js, when present in the top 100000.",
+  "per_group": 300,
+  "origins": 17422,
+  "known_sites_found": 218,
+  "known_sites_listed": 233,
+  "groups": {
+   "cc-in": {
+    "available_in_top100k": 3654,
+    "taken": 300
+   },
+   "cc-jp": {
+    "available_in_top100k": 3376,
+    "taken": 300
+   },
+   "cc-br": {
+    "available_in_top100k": 2803,
+    "taken": 300
+   },
+   "cc-de": {
+    "available_in_top100k": 1511,
+    "taken": 300
+   },
+   "cc-ru": {
+    "available_in_top100k": 1467,
+    "taken": 300
+   },
+   "cc-it": {
+    "available_in_top100k": 1402,
+    "taken": 300
+   },
+   "cc-fr": {
+    "available_in_top100k": 1232,
+    "taken": 300
+   },
+   "cc-pl": {
+    "available_in_top100k": 1188,
+    "taken": 300
+   },
+   "cc-id": {
+    "available_in_top100k": 1130,
+    "taken": 300
+   },
+   "cc-uk": {
+    "available_in_top100k": 987,
+    "taken": 300
+   },
+   "cc-es": {
+    "available_in_top100k": 861,
+    "taken": 300
+   },
+   "cc-ir": {
+    "available_in_top100k": 801,
+    "taken": 300
+   },
+   "cc-ar": {
+    "available_in_top100k": 667,
+    "taken": 300
+   },
+   "cc-nl": {
+    "available_in_top100k": 657,
+    "taken": 300
+   },
+   "cc-mx": {
+    "available_in_top100k": 644,
+    "taken": 300
+   },
+   "cc-tr": {
+    "available_in_top100k": 577,
+    "taken": 300
+   },
+   "cc-ua": {
+    "available_in_top100k": 532,
+    "taken": 300
+   },
+   "cc-kr": {
+    "available_in_top100k": 528,
+    "taken": 300
+   },
+   "cc-cz": {
+    "available_in_top100k": 530,
+    "taken": 300
+   },
+   "cc-ro": {
+    "available_in_top100k": 500,
+    "taken": 300
+   },
+   "cc-za": {
+    "available_in_top100k": 482,
+    "taken": 300
+   },
+   "cc-vn": {
+    "available_in_top100k": 479,
+    "taken": 300
+   },
+   "cc-gr": {
+    "available_in_top100k": 478,
+    "taken": 300
+   },
+   "cc-cl": {
+    "available_in_top100k": 461,
+    "taken": 300
+   },
+   "cc-pk": {
+    "available_in_top100k": 412,
+    "taken": 300
+   },
+   "cc-ca": {
+    "available_in_top100k": 420,
+    "taken": 300
+   },
+   "cc-tw": {
+    "available_in_top100k": 410,
+    "taken": 300
+   },
+   "cc-au": {
+    "available_in_top100k": 391,
+    "taken": 300
+   },
+   "cc-hu": {
+    "available_in_top100k": 364,
+    "taken": 300
+   },
+   "cc-my": {
+    "available_in_top100k": 354,
+    "taken": 300
+   },
+   "cc-se": {
+    "available_in_top100k": 345,
+    "taken": 300
+   },
+   "cc-pe": {
+    "available_in_top100k": 319,
+    "taken": 300
+   },
+   "tld-gov": {
+    "available_in_top100k": 424,
+    "taken": 300
+   },
+   "tld-edu": {
+    "available_in_top100k": 349,
+    "taken": 300
+   }
+  }
+ },
+ "run": {
+  "date": "2026-12-05",
+  "yyyymm": "202610",
+  "started": "2026-12-05T15:31:36.810Z",
+  "finished": "2026-12-05T15:57:09.523Z",
+  "origins": 17422,
+  "kinds": {
+   "parsed": 11744,
+   "html_not_robots": 759,
+   "no_file": 1739,
+   "access_denied": 1961,
+   "network_error": 1060,
+   "server_error": 77,
+   "other_4xx": 82
+  },
+  "first_pass_network_errors": 1299,
+  "user_agent": "ReadableWebAtlas/1.0 (open research on robots.txt)",
+  "concurrency": 32,
+  "timeout_ms": 12000,
+  "shard": null,
+  "runner": "GitHub Actions hosted runner",
+  "run_id": "47536695931",
+  "node": "v22.23.5",
+  "shards": 4
+ },
+ "columns": [
+  "origin",
+  "rank_bucket",
+  "sets",
+  "fetched_at",
+  "robots_status",
+  "reading",
+  "redirected_to_host",
+  "bytes",
+  "groups",
+  "closed_to_all",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "meta-externalagent",
+  "CCBot",
+  "DuckAssistBot",
+  "Amazonbot",
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
+  "usage_ai_training",
+  "content_signal_search",
+  "content_signal_ai_input",
+  "content_signal_ai_train",
+  "content_usage_train_ai",
+  "content_usage_ai_use",
+  "content_usage_search",
+  "sitemap_lines",
+  "llms_txt_valid",
+  "named_tokens",
+  "tokens_blocked_by_name"
+ ],
+ "states": {
+  "blocked": "the home page path / is disallowed for this token (by a group naming it, or by the * group)",
+  "partial": "a group names this token and disallows some paths, but not /",
+  "allowed": "the home page path / is allowed",
+  "": "no definite reading of robots.txt for this origin"
+ },
+ "rows": 17422,
+ "csv": "readable-web-atlas-2026-12-05.csv"
+}

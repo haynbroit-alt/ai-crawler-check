@@ -1,0 +1,88 @@
+name: Atlas collect
+
+# Reads /robots.txt and /llms.txt once per origin of the fixed site list, in 4 parallel shards
+# (4 runners, so no single runner opens too many connections), merges them, keeps the raw result
+# as an artifact whatever happens next, applies the collection quality rule, rebuilds the
+# published files, checks them, and commits raw and built data together.
+# Runs weekly and on demand. It never runs on a simple push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    defaults:
+      run:
+        working-directory: readable-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests that need no collected data
+        run: node --test test/robots.test.js test/policy.test.js test/tools.test.js
+      - name: Collect this shard
+        env:
+          SHARD: "${{ matrix.shard }}/4"
+          ATLAS_CONCURRENCY: "32"
+        run: node scripts/collect.mjs 202610
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-part-${{ matrix.shard }}
+          path: readable-web/data/raw/atlas-*.part*
+          if-no-files-found: warn
+
+  build:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: readable-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: atlas-part-*
+          path: readable-web/data/raw
+          merge-multiple: true
+      - name: Merge the shards and pack
+        run: |
+          node scripts/merge-parts.mjs
+          gzip -9 -f data/raw/atlas-*.jsonl
+          (cd data/raw && sha256sum atlas-* > SHA256SUMS && cat SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-raw
+          path: readable-web/data/raw/
+      - name: Quality rule, then rebuild the published files from the raw collection
+        run: node scripts/aggregate.mjs
+      - name: Tests on the new data
+        run: node --test test/*.test.js
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public
+          git commit -m "Atlas: collection $(date -u +%F) and rebuilt data files (run ${GITHUB_RUN_ID})" || echo "nothing to commit"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
