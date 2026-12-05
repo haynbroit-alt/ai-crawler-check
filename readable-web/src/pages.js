@@ -2,7 +2,7 @@
 // the raw collection) or from the live counters; nothing is typed in by hand.
 import { page, esc, num, pct, stateTag, boolTag, bar } from "./html.js";
 import { BOTS, ROLE_LABEL, SIGNALS } from "./bots.js";
-import { USAGE_TOKEN_TRAINING } from "./robots.js";
+import { USAGE_TOKEN_TRAINING, isDefinite } from "./robots.js";
 
 const shell = (x, o) => page({ origin: x.origin, repo: x.repo, ...o });
 
@@ -33,7 +33,7 @@ ${checkForm()}
 
 <h2>What the web says today</h2>
 <div class="grid">
-<div class="card"><div class="stat">${pct(T.bots.GPTBot.blocked, T.definite)}</div><p>of the world's 10,000 most visited sites tell OpenAI's training crawler, GPTBot, to stay out of their home page.</p></div>
+<div class="card"><div class="stat">${pct(T.bots.GPTBot.blocked, T.definite)}</div><p>of the sites of the world top-10,000 list that gave a definite reading tell OpenAI's training crawler, GPTBot, to stay out of their home page.</p></div>
 <div class="card"><div class="stat">${num(T.usage_token.declared)}</div><p>of them declare the new shared &ldquo;no AI training&rdquo; signal that four AI companies announced in October 2026.</p></div>
 <div class="card"><div class="stat">${pct(T.llms_txt.valid, T.llms_txt.checked)}</div><p>serve an llms.txt file, a page written for AI assistants.</p></div>
 </div>
@@ -103,8 +103,8 @@ ${result}`;
 
 // ---------- Site (Atlas snapshot) ----------
 export function sitePage(x, host, row) {
-  const definite = row.reading === "parsed" || row.reading === "no_file" || row.reading === "html_not_robots";
-  const readingText = { parsed: "robots.txt was read.", no_file: "No robots.txt: everything is allowed.", html_not_robots: "/robots.txt returns a web page, not rules: everything is allowed.", access_denied: "The site refused to give its robots.txt to our reader.", other_4xx: "The site answered with an error.", server_error: "The site answered with a server error.", network_error: "The site did not answer in time." }[row.reading] || row.reading;
+  const definite = isDefinite(row.reading);
+  const readingText = { parsed: "robots.txt was read.", no_file: "No robots.txt: everything is allowed.", html_not_robots: "/robots.txt returned a web page, not rules (perhaps a page shown only to our reader): we cannot tell.", access_denied: "The site refused to give its robots.txt to our reader.", other_4xx: "The site answered with a client error (4xx): under RFC 9309, everything is allowed.", server_error: "The site answered with a server error.", network_error: "The site did not answer in time." }[row.reading] || row.reading;
   const blockedByName = row.tokens_blocked_by_name ? row.tokens_blocked_by_name.split(";") : [];
   const body = `<p class="small"><a href="/atlas">Atlas</a> › site</p>
 <h1>${esc(host)}</h1>
@@ -179,7 +179,7 @@ ${SIGNALS.map((s) => `<div class="card"><h3>${esc(s.name)}</h3><pre>${esc(s.exam
 <ul>${s.honored_by.map((h) => `<li><b>${esc(h.who)}</b>: ${esc(h.status)}${/^https:/.test(h.source) ? ` (<a href="${esc(h.source)}" rel="noopener">source</a>${h.source_date ? `, ${esc(h.source_date)}` : ""})` : ""}${h.note ? ` <span class="small mut">${esc(h.note)}</span>` : ""}</li>`).join("")}</ul>
 <p class="small mut">Limit: ${esc(s.limit)}</p></div>`).join("")}
 <h2>How many sites use each one</h2>
-<div class="scroll"><table><thead><tr><th>Among the world's 10,000 most visited sites</th><th>Sites</th><th>Share</th></tr></thead><tbody>
+<div class="scroll"><table><thead><tr><th>Among the world's most visited sites (the top-10,000 list)</th><th>Sites</th><th>Share</th></tr></thead><tbody>
 <tr><td>Close out at least one AI training crawler by name</td><td>${num(T.blocks_any_training_token_by_name)}</td><td>${pct(T.blocks_any_training_token_by_name, T.definite)}</td></tr>
 <tr><td>Declare the shared signal <code>${USAGE_TOKEN_TRAINING}</code></td><td>${num(T.usage_token.declared)}</td><td>${pct(T.usage_token.declared, T.definite, 2)}</td></tr>
 <tr><td>Declare a <code>Content-Signal</code> line</td><td>${num(T.content_signal.declared)}</td><td>${pct(T.content_signal.declared, T.definite, 2)}</td></tr>
@@ -215,7 +215,7 @@ ${out}
 <div class="scroll"><table><thead><tr><th>Crawler name in robots.txt</th><th>Sites closing it out by name</th><th>Share</th></tr></thead><tbody>
 ${top.map((t) => `<tr><td><code>${esc(t.token)}</code></td><td>${num(t.origins)}</td><td>${pct(t.origins, T.definite)}</td></tr>`).join("")}
 </tbody></table></div>
-<p class="small mut">${measured(x)} Among the world's 10,000 most visited sites, ${num(T.definite)} with a definite reading. Names are shown as written in the files, in lower case.</p>`;
+<p class="small mut">${measured(x)} Among the world's most visited sites (the top-10,000 list), ${num(T.definite)} with a definite reading. Names are shown as written in the files, in lower case.</p>`;
   return shell(x, { title: "Bot ID: identify a crawler from its user agent | Readable Web", description: "Paste a user agent or a log line and learn which bot it is, who runs it, what it is for and how to refuse it in robots.txt.", path: "/bot", body });
 }
 
@@ -358,7 +358,7 @@ export function aboutPage(x) {
 <ul>
 <li><b>Sites.</b> ${num(st.origins)} sites from the Chrome UX Report popularity list of October 2026: every site in the world top 10,000, plus up to 300 of the most visited sites under each of 32 country domain suffixes and under .gov and .edu, taken from the top 100,000.</li>
 <li><b>Reading.</b> One request for <code>/robots.txt</code> and one for <code>/llms.txt</code> per site, with a declared user agent (<code>${esc(st.run.user_agent || "ReadableWebAtlas/1.0")}</code>), from a GitHub Actions runner. Collection: ${esc(st.collected_paris)}.</li>
-<li><b>Definite reading.</b> A file that was read, or a clear answer that no file exists. In the world top 10,000: ${num(T.definite)} of ${num(T.origins)} sites. Sites that refused, failed or timed out are counted apart and are never guessed.</li>
+<li><b>Definite reading.</b> A file that was read, a clear answer that no file exists, or another 4xx answer (RFC 9309: everything allowed). A web page served instead of the file, and the answers 401, 403 and 429, do not count: they are often shown only to our reader. In the world top 10,000: ${num(T.definite)} of ${num(T.origins)} sites. Sites that refused, failed or timed out are counted apart and are never guessed.</li>
 <li><b>Closed.</b> A crawler is &ldquo;closed out&rdquo; when the home page path <code>/</code> is disallowed for it, by a group naming it or by the group for all crawlers. Rules are read as in RFC 9309: the most specific group, then the longest matching rule.</li>
 <li><b>Reproducible.</b> The raw collection, the code and the list of sites are in the <a href="${esc(x.repo)}">public repository</a>. The files on this site are rebuilt from the raw collection at each deployment.</li>
 </ul>
