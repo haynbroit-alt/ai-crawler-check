@@ -1,0 +1,67 @@
+{
+ "collected": "2026-12-05",
+ "collected_paris": "5 December 2026 at 05:46 to 5 December 2026 at 06:46 (Europe/Paris)",
+ "run": {
+  "started": "2026-12-05T04:46:24.661Z",
+  "finished": "2026-12-05T05:46:06.539Z",
+  "runner": "GitHub Actions hosted runner",
+  "run_id": "47480353663",
+  "user_agent": "ReadableWebAtlas/1.0 (open research on robots.txt)"
+ },
+ "source_file": "atlas-2026-12-05.jsonl.gz",
+ "hypotheses": {
+  "A1": {
+   "measure": "share of top-10,000 origins with a definite reading that declare __usage_ai-training",
+   "value_pct": 1,
+   "count": 49,
+   "of": 4893,
+   "verdict": "REFUTED"
+  },
+  "A2": {
+   "measure": "share of top-10,000 origins with a definite reading that block GPTBot from the home page",
+   "value_pct": 22.11,
+   "count": 1082,
+   "of": 4893,
+   "verdict": "CONFIRMED"
+  },
+  "A3": {
+   "measure": "top-10,000 origins declaring Content-Signal vs declaring __usage_ai-training",
+   "content_signal": 351,
+   "usage_token": 49,
+   "verdict": "CONFIRMED"
+  },
+  "A4": {
+   "measure": "highest and lowest share of origins blocking GPTBot among the 32 country samples",
+   "highest": {
+    "set": "cc-au",
+    "label": "Australia (.au)",
+    "definite": 15,
+    "blocked": 9,
+    "share": 60
+   },
+   "lowest": {
+    "set": "cc-pk",
+    "label": "Pakistan (.pk)",
+    "definite": 9,
+    "blocked": 0,
+    "share": 0
+   },
+   "ratio": null,
+   "verdict": "CONFIRMED"
+  },
+  "A5": {
+   "measure": "among top-10,000 origins blocking GPTBot by name, share that also block OAI-SearchBot",
+   "value_pct": 26.99,
+   "count": 247,
+   "of": 915,
+   "verdict": "CONFIRMED"
+  },
+  "A6": {
+   "measure": "share of top-10,000 origins (answering /llms.txt with a definite status) that serve a valid llms.txt",
+   "value_pct": 11.57,
+   "count": 450,
+   "of": 3891,
+   "verdict": "REFUTED"
+  }
+ }
+}

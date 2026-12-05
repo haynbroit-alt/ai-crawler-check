@@ -1,0 +1,19 @@
+// Readable Web: Cloudflare Worker configuration. Nothing here is secret.
+// The data files under public/ and data/ are built by "npm run build" (scripts/aggregate.mjs)
+// and committed, so a deployment needs no build step.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "readable-web",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "readable-web-counts", "database_id": "06fbc3f2-fbdd-4ad9-99d0-349429b41ba9" }
+  ],
+  "vars": {
+    "OFFER_URL": "https://answerrank.lasto.workers.dev/get-your-audit"
+  },
+  // Invocation logs are off: they would store each request URL, which can hold the site a visitor
+  // checked. Only errors written by the code (no URL, no input) are kept.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}
