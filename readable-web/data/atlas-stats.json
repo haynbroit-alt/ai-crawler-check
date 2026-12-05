@@ -1,0 +1,5161 @@
+{
+ "collected": "2026-12-05",
+ "collected_paris": "5 December 2026 at 05:46 to 5 December 2026 at 06:46 (Europe/Paris)",
+ "slug": "readable-web-atlas-2026-12-05",
+ "license": "CC BY-SA 4.0",
+ "site_list_month": "202610",
+ "origins": 17422,
+ "run": {
+  "started": "2026-12-05T04:46:24.661Z",
+  "finished": "2026-12-05T05:46:06.539Z",
+  "runner": "GitHub Actions hosted runner",
+  "run_id": "47480353663",
+  "user_agent": "ReadableWebAtlas/1.0 (open research on robots.txt)"
+ },
+ "sets": {
+  "top10k": {
+   "label": "World top 10,000",
+   "origins": 9969,
+   "readings": {
+    "parsed": 4377,
+    "no_file": 350,
+    "html_not_robots": 166,
+    "access_denied": 668,
+    "network_error": 4357,
+    "server_error": 24,
+    "other_4xx": 27
+   },
+   "definite": 4893,
+   "bots": {
+    "GPTBot": {
+     "blocked": 1082,
+     "blocked_by_name": 915,
+     "partial": 138
+    },
+    "OAI-SearchBot": {
+     "blocked": 403,
+     "blocked_by_name": 238,
+     "partial": 133
+    },
+    "ChatGPT-User": {
+     "blocked": 538,
+     "blocked_by_name": 368,
+     "partial": 148
+    },
+    "ClaudeBot": {
+     "blocked": 997,
+     "blocked_by_name": 823,
+     "partial": 120
+    },
+    "Claude-SearchBot": {
+     "blocked": 367,
+     "blocked_by_name": 193,
+     "partial": 94
+    },
+    "Claude-User": {
+     "blocked": 394,
+     "blocked_by_name": 216,
+     "partial": 88
+    },
+    "PerplexityBot": {
+     "blocked": 569,
+     "blocked_by_name": 406,
+     "partial": 133
+    },
+    "Perplexity-User": {
+     "blocked": 401,
+     "blocked_by_name": 217,
+     "partial": 72
+    },
+    "Google-Extended": {
+     "blocked": 878,
+     "blocked_by_name": 710,
+     "partial": 117
+    },
+    "Applebot-Extended": {
+     "blocked": 850,
+     "blocked_by_name": 675,
+     "partial": 61
+    },
+    "meta-externalagent": {
+     "blocked": 873,
+     "blocked_by_name": 690,
+     "partial": 75
+    },
+    "CCBot": {
+     "blocked": 1086,
+     "blocked_by_name": 901,
+     "partial": 94
+    },
+    "DuckAssistBot": {
+     "blocked": 383,
+     "blocked_by_name": 203,
+     "partial": 55
+    },
+    "Amazonbot": {
+     "blocked": 902,
+     "blocked_by_name": 720,
+     "partial": 88
+    },
+    "Googlebot": {
+     "blocked": 120,
+     "blocked_by_name": 9,
+     "partial": 302
+    },
+    "Bingbot": {
+     "blocked": 179,
+     "blocked_by_name": 51,
+     "partial": 244
+    },
+    "Applebot": {
+     "blocked": 220,
+     "blocked_by_name": 71,
+     "partial": 107
+    }
+   },
+   "closed_to_all": 204,
+   "blocks_any_training_token_by_name": 1071,
+   "usage_token": {
+    "declared": 49,
+    "no_training": 37,
+    "training_ok": 12
+   },
+   "content_signal": {
+    "declared": 351,
+    "ai_train_no": 333,
+    "ai_train_yes": 12,
+    "ai_input_no": 12,
+    "ai_input_yes": 51,
+    "search_no": 1,
+    "search_yes": 347
+   },
+   "content_usage": {
+    "declared": 14,
+    "train_ai_n": 14,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 450,
+    "checked": 3891
+   }
+  },
+  "top1k": {
+   "label": "World top 1,000",
+   "origins": 998,
+   "readings": {
+    "parsed": 759,
+    "no_file": 50,
+    "html_not_robots": 37,
+    "access_denied": 97,
+    "network_error": 52,
+    "server_error": 3
+   },
+   "definite": 846,
+   "bots": {
+    "GPTBot": {
+     "blocked": 198,
+     "blocked_by_name": 171,
+     "partial": 32
+    },
+    "OAI-SearchBot": {
+     "blocked": 92,
+     "blocked_by_name": 58,
+     "partial": 31
+    },
+    "ChatGPT-User": {
+     "blocked": 116,
+     "blocked_by_name": 79,
+     "partial": 32
+    },
+    "ClaudeBot": {
+     "blocked": 184,
+     "blocked_by_name": 157,
+     "partial": 29
+    },
+    "Claude-SearchBot": {
+     "blocked": 94,
+     "blocked_by_name": 60,
+     "partial": 25
+    },
+    "Claude-User": {
+     "blocked": 105,
+     "blocked_by_name": 68,
+     "partial": 21
+    },
+    "PerplexityBot": {
+     "blocked": 133,
+     "blocked_by_name": 106,
+     "partial": 31
+    },
+    "Perplexity-User": {
+     "blocked": 104,
+     "blocked_by_name": 65,
+     "partial": 16
+    },
+    "Google-Extended": {
+     "blocked": 168,
+     "blocked_by_name": 142,
+     "partial": 30
+    },
+    "Applebot-Extended": {
+     "blocked": 151,
+     "blocked_by_name": 123,
+     "partial": 15
+    },
+    "meta-externalagent": {
+     "blocked": 166,
+     "blocked_by_name": 131,
+     "partial": 12
+    },
+    "CCBot": {
+     "blocked": 200,
+     "blocked_by_name": 164,
+     "partial": 28
+    },
+    "DuckAssistBot": {
+     "blocked": 91,
+     "blocked_by_name": 56,
+     "partial": 11
+    },
+    "Amazonbot": {
+     "blocked": 157,
+     "blocked_by_name": 126,
+     "partial": 33
+    },
+    "Googlebot": {
+     "blocked": 26,
+     "blocked_by_name": 2,
+     "partial": 72
+    },
+    "Bingbot": {
+     "blocked": 36,
+     "blocked_by_name": 10,
+     "partial": 50
+    },
+    "Applebot": {
+     "blocked": 42,
+     "blocked_by_name": 14,
+     "partial": 30
+    }
+   },
+   "closed_to_all": 44,
+   "blocks_any_training_token_by_name": 199,
+   "usage_token": {
+    "declared": 18,
+    "no_training": 16,
+    "training_ok": 2
+   },
+   "content_signal": {
+    "declared": 51,
+    "ai_train_no": 48,
+    "ai_train_yes": 2,
+    "ai_input_no": 4,
+    "ai_input_yes": 2,
+    "search_no": 0,
+    "search_yes": 50
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 67,
+    "checked": 740
+   }
+  },
+  "known": {
+   "label": "Well-known sites",
+   "origins": 218,
+   "readings": {
+    "parsed": 157,
+    "no_file": 2,
+    "access_denied": 7,
+    "network_error": 50,
+    "html_not_robots": 2
+   },
+   "definite": 161,
+   "bots": {
+    "GPTBot": {
+     "blocked": 87,
+     "blocked_by_name": 80,
+     "partial": 8
+    },
+    "OAI-SearchBot": {
+     "blocked": 48,
+     "blocked_by_name": 40,
+     "partial": 15
+    },
+    "ChatGPT-User": {
+     "blocked": 60,
+     "blocked_by_name": 52,
+     "partial": 12
+    },
+    "ClaudeBot": {
+     "blocked": 88,
+     "blocked_by_name": 79,
+     "partial": 7
+    },
+    "Claude-SearchBot": {
+     "blocked": 51,
+     "blocked_by_name": 40,
+     "partial": 10
+    },
+    "Claude-User": {
+     "blocked": 53,
+     "blocked_by_name": 42,
+     "partial": 8
+    },
+    "PerplexityBot": {
+     "blocked": 78,
+     "blocked_by_name": 69,
+     "partial": 7
+    },
+    "Perplexity-User": {
+     "blocked": 50,
+     "blocked_by_name": 38,
+     "partial": 4
+    },
+    "Google-Extended": {
+     "blocked": 68,
+     "blocked_by_name": 61,
+     "partial": 9
+    },
+    "Applebot-Extended": {
+     "blocked": 71,
+     "blocked_by_name": 61,
+     "partial": 3
+    },
+    "meta-externalagent": {
+     "blocked": 73,
+     "blocked_by_name": 62,
+     "partial": 5
+    },
+    "CCBot": {
+     "blocked": 89,
+     "blocked_by_name": 77,
+     "partial": 5
+    },
+    "DuckAssistBot": {
+     "blocked": 50,
+     "blocked_by_name": 39,
+     "partial": 4
+    },
+    "Amazonbot": {
+     "blocked": 73,
+     "blocked_by_name": 62,
+     "partial": 6
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 28
+    },
+    "Bingbot": {
+     "blocked": 4,
+     "blocked_by_name": 2,
+     "partial": 24
+    },
+    "Applebot": {
+     "blocked": 13,
+     "blocked_by_name": 9,
+     "partial": 16
+    }
+   },
+   "closed_to_all": 15,
+   "blocks_any_training_token_by_name": 100,
+   "usage_token": {
+    "declared": 11,
+    "no_training": 10,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 3,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 1,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 18,
+    "checked": 129
+   }
+  },
+  "cc-in": {
+   "label": "India (.in)",
+   "origins": 300,
+   "readings": {
+    "no_file": 27,
+    "html_not_robots": 7,
+    "access_denied": 33,
+    "parsed": 62,
+    "network_error": 170,
+    "server_error": 1
+   },
+   "definite": 96,
+   "bots": {
+    "GPTBot": {
+     "blocked": 10,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 4,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 8,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 10,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 5,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 9,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 4,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 9,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 10,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 9,
+     "blocked_by_name": 6,
+     "partial": 2
+    },
+    "meta-externalagent": {
+     "blocked": 10,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "CCBot": {
+     "blocked": 11,
+     "blocked_by_name": 8,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 6,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 11,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 3,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 3,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 3,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 4,
+   "blocks_any_training_token_by_name": 8,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 0,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 7,
+    "ai_train_no": 7,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 7
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 13,
+    "checked": 78
+   }
+  },
+  "cc-jp": {
+   "label": "Japan (.jp)",
+   "origins": 300,
+   "readings": {
+    "parsed": 133,
+    "no_file": 26,
+    "network_error": 110,
+    "access_denied": 22,
+    "html_not_robots": 7,
+    "server_error": 2
+   },
+   "definite": 166,
+   "bots": {
+    "GPTBot": {
+     "blocked": 29,
+     "blocked_by_name": 23,
+     "partial": 3
+    },
+    "OAI-SearchBot": {
+     "blocked": 19,
+     "blocked_by_name": 13,
+     "partial": 3
+    },
+    "ChatGPT-User": {
+     "blocked": 22,
+     "blocked_by_name": 16,
+     "partial": 3
+    },
+    "ClaudeBot": {
+     "blocked": 27,
+     "blocked_by_name": 21,
+     "partial": 5
+    },
+    "Claude-SearchBot": {
+     "blocked": 16,
+     "blocked_by_name": 10,
+     "partial": 3
+    },
+    "Claude-User": {
+     "blocked": 18,
+     "blocked_by_name": 12,
+     "partial": 3
+    },
+    "PerplexityBot": {
+     "blocked": 22,
+     "blocked_by_name": 16,
+     "partial": 3
+    },
+    "Perplexity-User": {
+     "blocked": 18,
+     "blocked_by_name": 12,
+     "partial": 2
+    },
+    "Google-Extended": {
+     "blocked": 27,
+     "blocked_by_name": 21,
+     "partial": 4
+    },
+    "Applebot-Extended": {
+     "blocked": 29,
+     "blocked_by_name": 23,
+     "partial": 2
+    },
+    "meta-externalagent": {
+     "blocked": 27,
+     "blocked_by_name": 21,
+     "partial": 3
+    },
+    "CCBot": {
+     "blocked": 26,
+     "blocked_by_name": 20,
+     "partial": 3
+    },
+    "DuckAssistBot": {
+     "blocked": 9,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Amazonbot": {
+     "blocked": 19,
+     "blocked_by_name": 13,
+     "partial": 4
+    },
+    "Googlebot": {
+     "blocked": 8,
+     "blocked_by_name": 3,
+     "partial": 10
+    },
+    "Bingbot": {
+     "blocked": 10,
+     "blocked_by_name": 4,
+     "partial": 11
+    },
+    "Applebot": {
+     "blocked": 6,
+     "blocked_by_name": 0,
+     "partial": 1
+    }
+   },
+   "closed_to_all": 6,
+   "blocks_any_training_token_by_name": 29,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 0,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 6,
+    "checked": 106
+   }
+  },
+  "cc-br": {
+   "label": "Brazil (.br)",
+   "origins": 300,
+   "readings": {
+    "no_file": 10,
+    "network_error": 164,
+    "access_denied": 32,
+    "server_error": 2,
+    "parsed": 87,
+    "html_not_robots": 5
+   },
+   "definite": 102,
+   "bots": {
+    "GPTBot": {
+     "blocked": 11,
+     "blocked_by_name": 10,
+     "partial": 6
+    },
+    "OAI-SearchBot": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 5
+    },
+    "ChatGPT-User": {
+     "blocked": 6,
+     "blocked_by_name": 5,
+     "partial": 5
+    },
+    "ClaudeBot": {
+     "blocked": 11,
+     "blocked_by_name": 10,
+     "partial": 5
+    },
+    "Claude-SearchBot": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 3
+    },
+    "Claude-User": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 3
+    },
+    "PerplexityBot": {
+     "blocked": 8,
+     "blocked_by_name": 7,
+     "partial": 4
+    },
+    "Perplexity-User": {
+     "blocked": 7,
+     "blocked_by_name": 6,
+     "partial": 2
+    },
+    "Google-Extended": {
+     "blocked": 9,
+     "blocked_by_name": 8,
+     "partial": 5
+    },
+    "Applebot-Extended": {
+     "blocked": 9,
+     "blocked_by_name": 8,
+     "partial": 3
+    },
+    "meta-externalagent": {
+     "blocked": 11,
+     "blocked_by_name": 10,
+     "partial": 3
+    },
+    "CCBot": {
+     "blocked": 13,
+     "blocked_by_name": 11,
+     "partial": 2
+    },
+    "DuckAssistBot": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 2
+    },
+    "Amazonbot": {
+     "blocked": 10,
+     "blocked_by_name": 9,
+     "partial": 3
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 7
+    },
+    "Bingbot": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 5
+    },
+    "Applebot": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 3
+    }
+   },
+   "closed_to_all": 2,
+   "blocks_any_training_token_by_name": 13,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 0,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 6,
+    "ai_train_no": 5,
+    "ai_train_yes": 0,
+    "ai_input_no": 1,
+    "ai_input_yes": 2,
+    "search_no": 0,
+    "search_yes": 6
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 20,
+    "checked": 79
+   }
+  },
+  "cc-de": {
+   "label": "Germany (.de)",
+   "origins": 300,
+   "readings": {
+    "parsed": 105,
+    "access_denied": 10,
+    "html_not_robots": 3,
+    "network_error": 180,
+    "other_4xx": 1,
+    "no_file": 1
+   },
+   "definite": 109,
+   "bots": {
+    "GPTBot": {
+     "blocked": 49,
+     "blocked_by_name": 42,
+     "partial": 10
+    },
+    "OAI-SearchBot": {
+     "blocked": 10,
+     "blocked_by_name": 9,
+     "partial": 11
+    },
+    "ChatGPT-User": {
+     "blocked": 13,
+     "blocked_by_name": 12,
+     "partial": 16
+    },
+    "ClaudeBot": {
+     "blocked": 46,
+     "blocked_by_name": 39,
+     "partial": 5
+    },
+    "Claude-SearchBot": {
+     "blocked": 9,
+     "blocked_by_name": 8,
+     "partial": 12
+    },
+    "Claude-User": {
+     "blocked": 9,
+     "blocked_by_name": 8,
+     "partial": 10
+    },
+    "PerplexityBot": {
+     "blocked": 23,
+     "blocked_by_name": 22,
+     "partial": 13
+    },
+    "Perplexity-User": {
+     "blocked": 10,
+     "blocked_by_name": 9,
+     "partial": 12
+    },
+    "Google-Extended": {
+     "blocked": 38,
+     "blocked_by_name": 32,
+     "partial": 7
+    },
+    "Applebot-Extended": {
+     "blocked": 43,
+     "blocked_by_name": 36,
+     "partial": 3
+    },
+    "meta-externalagent": {
+     "blocked": 41,
+     "blocked_by_name": 34,
+     "partial": 3
+    },
+    "CCBot": {
+     "blocked": 49,
+     "blocked_by_name": 42,
+     "partial": 5
+    },
+    "DuckAssistBot": {
+     "blocked": 18,
+     "blocked_by_name": 11,
+     "partial": 4
+    },
+    "Amazonbot": {
+     "blocked": 28,
+     "blocked_by_name": 21,
+     "partial": 4
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 10
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 12
+    },
+    "Applebot": {
+     "blocked": 10,
+     "blocked_by_name": 4,
+     "partial": 3
+    }
+   },
+   "closed_to_all": 7,
+   "blocks_any_training_token_by_name": 48,
+   "usage_token": {
+    "declared": 6,
+    "no_training": 5,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 2,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 14,
+    "checked": 91
+   }
+  },
+  "cc-ru": {
+   "label": "Russia (.ru)",
+   "origins": 300,
+   "readings": {
+    "parsed": 76,
+    "access_denied": 6,
+    "network_error": 213,
+    "no_file": 2,
+    "html_not_robots": 1,
+    "other_4xx": 2
+   },
+   "definite": 79,
+   "bots": {
+    "GPTBot": {
+     "blocked": 8,
+     "blocked_by_name": 7,
+     "partial": 2
+    },
+    "OAI-SearchBot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "ChatGPT-User": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "ClaudeBot": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 2
+    },
+    "Claude-SearchBot": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Claude-User": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "Perplexity-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 2
+    },
+    "DuckAssistBot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 29
+    },
+    "Bingbot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 6
+    },
+    "Applebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 1,
+   "blocks_any_training_token_by_name": 7,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 1,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 7,
+    "checked": 63
+   }
+  },
+  "cc-it": {
+   "label": "Italy (.it)",
+   "origins": 300,
+   "readings": {
+    "parsed": 87,
+    "no_file": 4,
+    "access_denied": 16,
+    "network_error": 190,
+    "html_not_robots": 1,
+    "other_4xx": 2
+   },
+   "definite": 92,
+   "bots": {
+    "GPTBot": {
+     "blocked": 28,
+     "blocked_by_name": 27,
+     "partial": 2
+    },
+    "OAI-SearchBot": {
+     "blocked": 11,
+     "blocked_by_name": 10,
+     "partial": 2
+    },
+    "ChatGPT-User": {
+     "blocked": 14,
+     "blocked_by_name": 13,
+     "partial": 3
+    },
+    "ClaudeBot": {
+     "blocked": 25,
+     "blocked_by_name": 24,
+     "partial": 3
+    },
+    "Claude-SearchBot": {
+     "blocked": 11,
+     "blocked_by_name": 10,
+     "partial": 1
+    },
+    "Claude-User": {
+     "blocked": 10,
+     "blocked_by_name": 9,
+     "partial": 1
+    },
+    "PerplexityBot": {
+     "blocked": 23,
+     "blocked_by_name": 22,
+     "partial": 3
+    },
+    "Perplexity-User": {
+     "blocked": 7,
+     "blocked_by_name": 6,
+     "partial": 1
+    },
+    "Google-Extended": {
+     "blocked": 25,
+     "blocked_by_name": 24,
+     "partial": 3
+    },
+    "Applebot-Extended": {
+     "blocked": 18,
+     "blocked_by_name": 17,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 16,
+     "blocked_by_name": 15,
+     "partial": 1
+    },
+    "CCBot": {
+     "blocked": 34,
+     "blocked_by_name": 33,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 19,
+     "blocked_by_name": 18,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 20,
+     "blocked_by_name": 19,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 7
+    },
+    "Bingbot": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 6
+    },
+    "Applebot": {
+     "blocked": 9,
+     "blocked_by_name": 8,
+     "partial": 2
+    }
+   },
+   "closed_to_all": 1,
+   "blocks_any_training_token_by_name": 36,
+   "usage_token": {
+    "declared": 3,
+    "no_training": 2,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 1,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 3,
+    "checked": 76
+   }
+  },
+  "cc-fr": {
+   "label": "France (.fr)",
+   "origins": 300,
+   "readings": {
+    "parsed": 96,
+    "access_denied": 8,
+    "html_not_robots": 4,
+    "network_error": 190,
+    "no_file": 2
+   },
+   "definite": 102,
+   "bots": {
+    "GPTBot": {
+     "blocked": 37,
+     "blocked_by_name": 31,
+     "partial": 4
+    },
+    "OAI-SearchBot": {
+     "blocked": 20,
+     "blocked_by_name": 14,
+     "partial": 3
+    },
+    "ChatGPT-User": {
+     "blocked": 26,
+     "blocked_by_name": 20,
+     "partial": 4
+    },
+    "ClaudeBot": {
+     "blocked": 36,
+     "blocked_by_name": 30,
+     "partial": 5
+    },
+    "Claude-SearchBot": {
+     "blocked": 18,
+     "blocked_by_name": 12,
+     "partial": 3
+    },
+    "Claude-User": {
+     "blocked": 19,
+     "blocked_by_name": 13,
+     "partial": 2
+    },
+    "PerplexityBot": {
+     "blocked": 27,
+     "blocked_by_name": 21,
+     "partial": 4
+    },
+    "Perplexity-User": {
+     "blocked": 15,
+     "blocked_by_name": 9,
+     "partial": 2
+    },
+    "Google-Extended": {
+     "blocked": 35,
+     "blocked_by_name": 29,
+     "partial": 3
+    },
+    "Applebot-Extended": {
+     "blocked": 26,
+     "blocked_by_name": 20,
+     "partial": 4
+    },
+    "meta-externalagent": {
+     "blocked": 26,
+     "blocked_by_name": 20,
+     "partial": 3
+    },
+    "CCBot": {
+     "blocked": 43,
+     "blocked_by_name": 37,
+     "partial": 7
+    },
+    "DuckAssistBot": {
+     "blocked": 23,
+     "blocked_by_name": 17,
+     "partial": 2
+    },
+    "Amazonbot": {
+     "blocked": 36,
+     "blocked_by_name": 30,
+     "partial": 4
+    },
+    "Googlebot": {
+     "blocked": 5,
+     "blocked_by_name": 0,
+     "partial": 13
+    },
+    "Bingbot": {
+     "blocked": 6,
+     "blocked_by_name": 1,
+     "partial": 10
+    },
+    "Applebot": {
+     "blocked": 9,
+     "blocked_by_name": 4,
+     "partial": 9
+    }
+   },
+   "closed_to_all": 8,
+   "blocks_any_training_token_by_name": 41,
+   "usage_token": {
+    "declared": 3,
+    "no_training": 2,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 4,
+    "ai_train_no": 3,
+    "ai_train_yes": 1,
+    "ai_input_no": 1,
+    "ai_input_yes": 3,
+    "search_no": 1,
+    "search_yes": 3
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 5,
+    "checked": 79
+   }
+  },
+  "cc-pl": {
+   "label": "Poland (.pl)",
+   "origins": 300,
+   "readings": {
+    "parsed": 67,
+    "no_file": 1,
+    "network_error": 231,
+    "html_not_robots": 1
+   },
+   "definite": 69,
+   "bots": {
+    "GPTBot": {
+     "blocked": 20,
+     "blocked_by_name": 20,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 11,
+     "blocked_by_name": 11,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 8,
+     "blocked_by_name": 8,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 11,
+     "blocked_by_name": 11,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 17,
+     "blocked_by_name": 17,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 11,
+     "blocked_by_name": 11,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 5
+    },
+    "Bingbot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 3
+    },
+    "Applebot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 25,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 8,
+    "ai_train_no": 7,
+    "ai_train_yes": 1,
+    "ai_input_no": 0,
+    "ai_input_yes": 5,
+    "search_no": 0,
+    "search_yes": 8
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 8,
+    "checked": 57
+   }
+  },
+  "cc-id": {
+   "label": "Indonesia (.id)",
+   "origins": 300,
+   "readings": {
+    "parsed": 19,
+    "access_denied": 4,
+    "network_error": 272,
+    "html_not_robots": 3,
+    "no_file": 1,
+    "other_4xx": 1
+   },
+   "definite": 23,
+   "bots": {
+    "GPTBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "CCBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 2
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 3,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 0,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 16
+   }
+  },
+  "cc-uk": {
+   "label": "United Kingdom (.uk)",
+   "origins": 300,
+   "readings": {
+    "parsed": 39,
+    "access_denied": 16,
+    "no_file": 2,
+    "network_error": 241,
+    "server_error": 1,
+    "html_not_robots": 1
+   },
+   "definite": 42,
+   "bots": {
+    "GPTBot": {
+     "blocked": 18,
+     "blocked_by_name": 15,
+     "partial": 2
+    },
+    "OAI-SearchBot": {
+     "blocked": 12,
+     "blocked_by_name": 9,
+     "partial": 3
+    },
+    "ChatGPT-User": {
+     "blocked": 7,
+     "blocked_by_name": 4,
+     "partial": 3
+    },
+    "ClaudeBot": {
+     "blocked": 17,
+     "blocked_by_name": 13,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 8,
+     "blocked_by_name": 5,
+     "partial": 1
+    },
+    "Claude-User": {
+     "blocked": 7,
+     "blocked_by_name": 4,
+     "partial": 1
+    },
+    "PerplexityBot": {
+     "blocked": 14,
+     "blocked_by_name": 11,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 7,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 9,
+     "blocked_by_name": 6,
+     "partial": 2
+    },
+    "Applebot-Extended": {
+     "blocked": 15,
+     "blocked_by_name": 11,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 15,
+     "blocked_by_name": 11,
+     "partial": 2
+    },
+    "CCBot": {
+     "blocked": 18,
+     "blocked_by_name": 15,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 9,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 11,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 3,
+     "blocked_by_name": 0,
+     "partial": 3
+    },
+    "Bingbot": {
+     "blocked": 6,
+     "blocked_by_name": 3,
+     "partial": 3
+    },
+    "Applebot": {
+     "blocked": 4,
+     "blocked_by_name": 1,
+     "partial": 2
+    }
+   },
+   "closed_to_all": 4,
+   "blocks_any_training_token_by_name": 16,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 0,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 6,
+    "checked": 39
+   }
+  },
+  "cc-es": {
+   "label": "Spain (.es)",
+   "origins": 300,
+   "readings": {
+    "parsed": 51,
+    "network_error": 236,
+    "access_denied": 4,
+    "server_error": 1,
+    "no_file": 4,
+    "other_4xx": 3,
+    "html_not_robots": 1
+   },
+   "definite": 56,
+   "bots": {
+    "GPTBot": {
+     "blocked": 20,
+     "blocked_by_name": 18,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 11,
+     "blocked_by_name": 9,
+     "partial": 1
+    },
+    "ChatGPT-User": {
+     "blocked": 12,
+     "blocked_by_name": 10,
+     "partial": 1
+    },
+    "ClaudeBot": {
+     "blocked": 18,
+     "blocked_by_name": 16,
+     "partial": 2
+    },
+    "Claude-SearchBot": {
+     "blocked": 12,
+     "blocked_by_name": 10,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 10,
+     "blocked_by_name": 8,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 13,
+     "blocked_by_name": 11,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 11,
+     "blocked_by_name": 9,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 14,
+     "blocked_by_name": 12,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 14,
+     "blocked_by_name": 12,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 14,
+     "blocked_by_name": 12,
+     "partial": 1
+    },
+    "CCBot": {
+     "blocked": 21,
+     "blocked_by_name": 19,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 10,
+     "blocked_by_name": 8,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 16,
+     "blocked_by_name": 14,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 4
+    },
+    "Bingbot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 4
+    },
+    "Applebot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 1
+    }
+   },
+   "closed_to_all": 2,
+   "blocks_any_training_token_by_name": 20,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 0,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 4,
+    "ai_train_no": 4,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 2,
+    "search_no": 0,
+    "search_yes": 4
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 5,
+    "checked": 48
+   }
+  },
+  "cc-ir": {
+   "label": "Iran (.ir)",
+   "origins": 300,
+   "readings": {
+    "parsed": 28,
+    "html_not_robots": 2,
+    "network_error": 268,
+    "access_denied": 2
+   },
+   "definite": 30,
+   "bots": {
+    "GPTBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 0,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 0,
+    "ai_train_no": 0,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 0
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 5,
+    "checked": 27
+   }
+  },
+  "cc-ar": {
+   "label": "Argentina (.ar)",
+   "origins": 300,
+   "readings": {
+    "no_file": 7,
+    "access_denied": 5,
+    "parsed": 23,
+    "html_not_robots": 2,
+    "network_error": 263
+   },
+   "definite": 32,
+   "bots": {
+    "GPTBot": {
+     "blocked": 6,
+     "blocked_by_name": 4,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "ClaudeBot": {
+     "blocked": 4,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 3,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 3,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 3,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 4,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 4,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Bingbot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 3
+    },
+    "Applebot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 2
+    }
+   },
+   "closed_to_all": 2,
+   "blocks_any_training_token_by_name": 5,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 25
+   }
+  },
+  "cc-nl": {
+   "label": "Netherlands (.nl)",
+   "origins": 300,
+   "readings": {
+    "parsed": 19,
+    "network_error": 275,
+    "html_not_robots": 3,
+    "other_4xx": 1,
+    "access_denied": 2
+   },
+   "definite": 22,
+   "bots": {
+    "GPTBot": {
+     "blocked": 11,
+     "blocked_by_name": 11,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 10,
+     "blocked_by_name": 10,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 11,
+     "blocked_by_name": 11,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 8,
+     "blocked_by_name": 8,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 10,
+     "blocked_by_name": 10,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 10,
+     "blocked_by_name": 10,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 8,
+     "blocked_by_name": 8,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 10,
+     "blocked_by_name": 10,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 12,
+     "blocked_by_name": 12,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 10,
+     "blocked_by_name": 10,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 6,
+     "blocked_by_name": 6,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 12,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 1,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 2,
+    "checked": 22
+   }
+  },
+  "cc-mx": {
+   "label": "Mexico (.mx)",
+   "origins": 300,
+   "readings": {
+    "parsed": 24,
+    "network_error": 269,
+    "no_file": 1,
+    "access_denied": 5,
+    "html_not_robots": 1
+   },
+   "definite": 26,
+   "bots": {
+    "GPTBot": {
+     "blocked": 9,
+     "blocked_by_name": 7,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 3,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 6,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 7,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 3,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 4,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 6,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 7,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 4,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 7,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Bingbot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 4
+    },
+    "Applebot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 1
+    }
+   },
+   "closed_to_all": 2,
+   "blocks_any_training_token_by_name": 7,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 0,
+    "ai_train_no": 0,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 0
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 24
+   }
+  },
+  "cc-tr": {
+   "label": "Türkiye (.tr)",
+   "origins": 300,
+   "readings": {
+    "no_file": 3,
+    "access_denied": 3,
+    "parsed": 28,
+    "network_error": 266
+   },
+   "definite": 31,
+   "bots": {
+    "GPTBot": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 1
+    },
+    "ChatGPT-User": {
+     "blocked": 8,
+     "blocked_by_name": 8,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 10,
+     "blocked_by_name": 10,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 7,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 2
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 11,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 6,
+    "checked": 27
+   }
+  },
+  "cc-ua": {
+   "label": "Ukraine (.ua)",
+   "origins": 300,
+   "readings": {
+    "parsed": 16,
+    "access_denied": 5,
+    "network_error": 279
+   },
+   "definite": 16,
+   "bots": {
+    "GPTBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 0,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 3,
+    "checked": 14
+   }
+  },
+  "cc-kr": {
+   "label": "South Korea (.kr)",
+   "origins": 300,
+   "readings": {
+    "parsed": 16,
+    "network_error": 283,
+    "no_file": 1
+   },
+   "definite": 17,
+   "bots": {
+    "GPTBot": {
+     "blocked": 7,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "ChatGPT-User": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "ClaudeBot": {
+     "blocked": 7,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "Claude-User": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "PerplexityBot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Google-Extended": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 7,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 6,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 7,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Amazonbot": {
+     "blocked": 8,
+     "blocked_by_name": 7,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Bingbot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Applebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 1,
+   "blocks_any_training_token_by_name": 6,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 0,
+    "ai_train_no": 0,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 0
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 2,
+    "checked": 16
+   }
+  },
+  "cc-cz": {
+   "label": "Czechia (.cz)",
+   "origins": 300,
+   "readings": {
+    "no_file": 2,
+    "parsed": 31,
+    "network_error": 265,
+    "access_denied": 2
+   },
+   "definite": 33,
+   "bots": {
+    "GPTBot": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 6,
+     "blocked_by_name": 5,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 6,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 2
+    },
+    "Bingbot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 1,
+   "blocks_any_training_token_by_name": 8,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 4,
+    "ai_train_no": 4,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 2,
+    "search_no": 0,
+    "search_yes": 4
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 26
+   }
+  },
+  "cc-ro": {
+   "label": "Romania (.ro)",
+   "origins": 300,
+   "readings": {
+    "server_error": 1,
+    "parsed": 12,
+    "network_error": 284,
+    "html_not_robots": 1,
+    "access_denied": 2
+   },
+   "definite": 13,
+   "bots": {
+    "GPTBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 2,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 2,
+    "checked": 10
+   }
+  },
+  "cc-za": {
+   "label": "South Africa (.za)",
+   "origins": 300,
+   "readings": {
+    "access_denied": 4,
+    "network_error": 280,
+    "parsed": 15,
+    "no_file": 1
+   },
+   "definite": 16,
+   "bots": {
+    "GPTBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 2,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 1,
+    "ai_train_yes": 1,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 3,
+    "checked": 14
+   }
+  },
+  "cc-vn": {
+   "label": "Vietnam (.vn)",
+   "origins": 300,
+   "readings": {
+    "parsed": 19,
+    "no_file": 2,
+    "network_error": 275,
+    "server_error": 1,
+    "access_denied": 3
+   },
+   "definite": 21,
+   "bots": {
+    "GPTBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 3,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 4,
+    "checked": 12
+   }
+  },
+  "cc-gr": {
+   "label": "Greece (.gr)",
+   "origins": 300,
+   "readings": {
+    "parsed": 23,
+    "network_error": 265,
+    "access_denied": 9,
+    "no_file": 3
+   },
+   "definite": 26,
+   "bots": {
+    "GPTBot": {
+     "blocked": 6,
+     "blocked_by_name": 5,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "ChatGPT-User": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "ClaudeBot": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 2
+    },
+    "Claude-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "PerplexityBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 2
+    },
+    "Perplexity-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "Google-Extended": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 3
+    },
+    "Applebot-Extended": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 7,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 2,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 5,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    }
+   },
+   "closed_to_all": 1,
+   "blocks_any_training_token_by_name": 7,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 2,
+    "checked": 23
+   }
+  },
+  "cc-cl": {
+   "label": "Chile (.cl)",
+   "origins": 300,
+   "readings": {
+    "parsed": 10,
+    "network_error": 282,
+    "html_not_robots": 4,
+    "no_file": 2,
+    "access_denied": 1,
+    "server_error": 1
+   },
+   "definite": 16,
+   "bots": {
+    "GPTBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "ChatGPT-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "ClaudeBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Claude-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "PerplexityBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "Google-Extended": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "CCBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 3
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 2
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 3,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 3,
+    "checked": 14
+   }
+  },
+  "cc-pk": {
+   "label": "Pakistan (.pk)",
+   "origins": 300,
+   "readings": {
+    "network_error": 291,
+    "no_file": 2,
+    "parsed": 7
+   },
+   "definite": 9,
+   "bots": {
+    "GPTBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 0,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 0,
+    "ai_train_no": 0,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 0
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 2,
+    "checked": 6
+   }
+  },
+  "cc-ca": {
+   "label": "Canada (.ca)",
+   "origins": 300,
+   "readings": {
+    "parsed": 22,
+    "network_error": 278
+   },
+   "definite": 22,
+   "bots": {
+    "GPTBot": {
+     "blocked": 8,
+     "blocked_by_name": 8,
+     "partial": 2
+    },
+    "OAI-SearchBot": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 2
+    },
+    "ChatGPT-User": {
+     "blocked": 6,
+     "blocked_by_name": 6,
+     "partial": 2
+    },
+    "ClaudeBot": {
+     "blocked": 5,
+     "blocked_by_name": 5,
+     "partial": 2
+    },
+    "Claude-SearchBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Claude-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 1
+    },
+    "PerplexityBot": {
+     "blocked": 7,
+     "blocked_by_name": 7,
+     "partial": 2
+    },
+    "Perplexity-User": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Google-Extended": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 3
+    },
+    "CCBot": {
+     "blocked": 8,
+     "blocked_by_name": 8,
+     "partial": 2
+    },
+    "DuckAssistBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 2
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 3
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 2
+    },
+    "Applebot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 8,
+   "usage_token": {
+    "declared": 2,
+    "no_training": 1,
+    "training_ok": 1
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 3,
+    "checked": 17
+   }
+  },
+  "cc-tw": {
+   "label": "Taiwan (.tw)",
+   "origins": 300,
+   "readings": {
+    "access_denied": 2,
+    "parsed": 8,
+    "network_error": 286,
+    "no_file": 4
+   },
+   "definite": 12,
+   "bots": {
+    "GPTBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "ClaudeBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Google-Extended": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Amazonbot": {
+     "blocked": 3,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 3,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 6
+   }
+  },
+  "cc-au": {
+   "label": "Australia (.au)",
+   "origins": 300,
+   "readings": {
+    "parsed": 15,
+    "network_error": 280,
+    "access_denied": 5
+   },
+   "definite": 15,
+   "bots": {
+    "GPTBot": {
+     "blocked": 9,
+     "blocked_by_name": 7,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 5,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 8,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 5,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 5,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 8,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 5,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 6,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 8,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 9,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 9,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 6,
+     "blocked_by_name": 3,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 8,
+     "blocked_by_name": 5,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 2
+    },
+    "Bingbot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 4
+    },
+    "Applebot": {
+     "blocked": 2,
+     "blocked_by_name": 0,
+     "partial": 1
+    }
+   },
+   "closed_to_all": 3,
+   "blocks_any_training_token_by_name": 8,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 0,
+    "ai_train_no": 0,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 0
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 2,
+    "checked": 8
+   }
+  },
+  "cc-hu": {
+   "label": "Hungary (.hu)",
+   "origins": 300,
+   "readings": {
+    "parsed": 23,
+    "html_not_robots": 1,
+    "network_error": 274,
+    "server_error": 1,
+    "no_file": 1
+   },
+   "definite": 25,
+   "bots": {
+    "GPTBot": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "ChatGPT-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "ClaudeBot": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Claude-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "PerplexityBot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Perplexity-User": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Google-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 1
+    },
+    "CCBot": {
+     "blocked": 4,
+     "blocked_by_name": 3,
+     "partial": 2
+    },
+    "DuckAssistBot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Amazonbot": {
+     "blocked": 3,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 1,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 1,
+   "blocks_any_training_token_by_name": 4,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 1,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 1,
+    "ai_train_yes": 1,
+    "ai_input_no": 0,
+    "ai_input_yes": 2,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 1,
+    "train_ai_n": 1,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 19
+   }
+  },
+  "cc-my": {
+   "label": "Malaysia (.my)",
+   "origins": 300,
+   "readings": {
+    "network_error": 285,
+    "no_file": 6,
+    "access_denied": 2,
+    "parsed": 7
+   },
+   "definite": 13,
+   "bots": {
+    "GPTBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 2,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 2,
+    "ai_train_no": 2,
+    "ai_train_yes": 0,
+    "ai_input_no": 1,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 2
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 0,
+    "checked": 8
+   }
+  },
+  "cc-se": {
+   "label": "Sweden (.se)",
+   "origins": 300,
+   "readings": {
+    "parsed": 16,
+    "network_error": 282,
+    "access_denied": 2
+   },
+   "definite": 16,
+   "bots": {
+    "GPTBot": {
+     "blocked": 7,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 2
+    },
+    "ChatGPT-User": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 1
+    },
+    "Claude-SearchBot": {
+     "blocked": 6,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 6,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 6,
+     "blocked_by_name": 6,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 1
+    },
+    "Applebot-Extended": {
+     "blocked": 7,
+     "blocked_by_name": 7,
+     "partial": 1
+    },
+    "meta-externalagent": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 1
+    },
+    "CCBot": {
+     "blocked": 9,
+     "blocked_by_name": 9,
+     "partial": 1
+    },
+    "DuckAssistBot": {
+     "blocked": 4,
+     "blocked_by_name": 4,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 8,
+     "blocked_by_name": 8,
+     "partial": 1
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 9,
+   "usage_token": {
+    "declared": 1,
+    "no_training": 1,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 3,
+    "ai_train_no": 3,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 1,
+    "search_no": 0,
+    "search_yes": 3
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 0,
+    "checked": 15
+   }
+  },
+  "cc-pe": {
+   "label": "Peru (.pe)",
+   "origins": 300,
+   "readings": {
+    "access_denied": 2,
+    "parsed": 12,
+    "network_error": 285,
+    "html_not_robots": 1
+   },
+   "definite": 13,
+   "bots": {
+    "GPTBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 1
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 1,
+     "blocked_by_name": 1,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 2,
+     "blocked_by_name": 2,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 2,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 1,
+    "ai_train_no": 1,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 1
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 9
+   }
+  },
+  "tld-gov": {
+   "label": "United States government (.gov)",
+   "origins": 300,
+   "readings": {
+    "parsed": 12,
+    "access_denied": 2,
+    "no_file": 3,
+    "network_error": 283
+   },
+   "definite": 15,
+   "bots": {
+    "GPTBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 1
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 0,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 0,
+    "ai_train_no": 0,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 0
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 1,
+    "checked": 13
+   }
+  },
+  "tld-edu": {
+   "label": "United States higher education (.edu)",
+   "origins": 300,
+   "readings": {
+    "parsed": 5,
+    "network_error": 295
+   },
+   "definite": 5,
+   "bots": {
+    "GPTBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "OAI-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ChatGPT-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "ClaudeBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-SearchBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Claude-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "PerplexityBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Perplexity-User": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Google-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot-Extended": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "meta-externalagent": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "CCBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "DuckAssistBot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Amazonbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Googlebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Bingbot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    },
+    "Applebot": {
+     "blocked": 0,
+     "blocked_by_name": 0,
+     "partial": 0
+    }
+   },
+   "closed_to_all": 0,
+   "blocks_any_training_token_by_name": 0,
+   "usage_token": {
+    "declared": 0,
+    "no_training": 0,
+    "training_ok": 0
+   },
+   "content_signal": {
+    "declared": 0,
+    "ai_train_no": 0,
+    "ai_train_yes": 0,
+    "ai_input_no": 0,
+    "ai_input_yes": 0,
+    "search_no": 0,
+    "search_yes": 0
+   },
+   "content_usage": {
+    "declared": 0,
+    "train_ai_n": 0,
+    "train_ai_y": 0
+   },
+   "llms_txt": {
+    "valid": 0,
+    "checked": 5
+   }
+  }
+ },
+ "top_blocked_tokens": [
+  {
+   "token": "gptbot",
+   "origins": 915
+  },
+  {
+   "token": "ccbot",
+   "origins": 901
+  },
+  {
+   "token": "bytespider",
+   "origins": 853
+  },
+  {
+   "token": "claudebot",
+   "origins": 823
+  },
+  {
+   "token": "amazonbot",
+   "origins": 720
+  },
+  {
+   "token": "google-extended",
+   "origins": 710
+  },
+  {
+   "token": "meta-externalagent",
+   "origins": 690
+  },
+  {
+   "token": "anthropic-ai",
+   "origins": 686
+  },
+  {
+   "token": "cohere-ai",
+   "origins": 684
+  },
+  {
+   "token": "applebot-extended",
+   "origins": 675
+  },
+  {
+   "token": "diffbot",
+   "origins": 664
+  },
+  {
+   "token": "omgili",
+   "origins": 641
+  },
+  {
+   "token": "claude-web",
+   "origins": 591
+  },
+  {
+   "token": "petalbot",
+   "origins": 584
+  },
+  {
+   "token": "magpie-crawler",
+   "origins": 478
+  },
+  {
+   "token": "baiduspider",
+   "origins": 428
+  },
+  {
+   "token": "icc-crawler",
+   "origins": 414
+  },
+  {
+   "token": "perplexitybot",
+   "origins": 406
+  },
+  {
+   "token": "google-cloudvertexbot",
+   "origins": 399
+  },
+  {
+   "token": "awariosmartbot",
+   "origins": 378
+  },
+  {
+   "token": "awariorssbot",
+   "origins": 377
+  },
+  {
+   "token": "omgilibot",
+   "origins": 372
+  },
+  {
+   "token": "cotoyogi",
+   "origins": 371
+  },
+  {
+   "token": "chatgpt-user",
+   "origins": 368
+  },
+  {
+   "token": "googleother",
+   "origins": 361
+  },
+  {
+   "token": "semrushbot-swa",
+   "origins": 346
+  },
+  {
+   "token": "qualifiedbot",
+   "origins": 342
+  },
+  {
+   "token": "ia_archiver",
+   "origins": 342
+  },
+  {
+   "token": "facebookbot",
+   "origins": 337
+  },
+  {
+   "token": "youbot",
+   "origins": 316
+  },
+  {
+   "token": "wardbot",
+   "origins": 307
+  },
+  {
+   "token": "atlassian-bot",
+   "origins": 305
+  },
+  {
+   "token": "mistralai-training",
+   "origins": 302
+  },
+  {
+   "token": "kimibot",
+   "origins": 300
+  },
+  {
+   "token": "imagesiftbot",
+   "origins": 293
+  },
+  {
+   "token": "navubot",
+   "origins": 273
+  },
+  {
+   "token": "fishbot",
+   "origins": 272
+  },
+  {
+   "token": "borderxbot",
+   "origins": 272
+  },
+  {
+   "token": "citibotsitecrawler",
+   "origins": 272
+  },
+  {
+   "token": "mj12bot",
+   "origins": 269
+  },
+  {
+   "token": "timpibot",
+   "origins": 266
+  },
+  {
+   "token": "ahrefsbot",
+   "origins": 250
+  },
+  {
+   "token": "oai-searchbot",
+   "origins": 238
+  },
+  {
+   "token": "ai2bot",
+   "origins": 233
+  },
+  {
+   "token": "scrapy",
+   "origins": 231
+  },
+  {
+   "token": "perplexity-user",
+   "origins": 217
+  },
+  {
+   "token": "dotbot",
+   "origins": 217
+  },
+  {
+   "token": "claude-user",
+   "origins": 216
+  },
+  {
+   "token": "webzio-extended",
+   "origins": 213
+  },
+  {
+   "token": "blexbot",
+   "origins": 212
+  },
+  {
+   "token": "meta-externalfetcher",
+   "origins": 210
+  },
+  {
+   "token": "semrushbot",
+   "origins": 209
+  },
+  {
+   "token": "duckassistbot",
+   "origins": 203
+  },
+  {
+   "token": "claude-searchbot",
+   "origins": 193
+  },
+  {
+   "token": "turnitinbot",
+   "origins": 186
+  },
+  {
+   "token": "cohere-training-data-crawler",
+   "origins": 174
+  },
+  {
+   "token": "dataforseobot",
+   "origins": 171
+  },
+  {
+   "token": "pangubot",
+   "origins": 170
+  },
+  {
+   "token": "img2dataset",
+   "origins": 166
+  },
+  {
+   "token": "friendlycrawler",
+   "origins": 165
+  }
+ ],
+ "country_gptbot": [
+  {
+   "set": "cc-au",
+   "label": "Australia (.au)",
+   "definite": 15,
+   "blocked": 9,
+   "share": 60
+  },
+  {
+   "set": "cc-nl",
+   "label": "Netherlands (.nl)",
+   "definite": 22,
+   "blocked": 11,
+   "share": 50
+  },
+  {
+   "set": "cc-de",
+   "label": "Germany (.de)",
+   "definite": 109,
+   "blocked": 49,
+   "share": 44.95
+  },
+  {
+   "set": "cc-se",
+   "label": "Sweden (.se)",
+   "definite": 16,
+   "blocked": 7,
+   "share": 43.75
+  },
+  {
+   "set": "cc-uk",
+   "label": "United Kingdom (.uk)",
+   "definite": 42,
+   "blocked": 18,
+   "share": 42.86
+  },
+  {
+   "set": "cc-kr",
+   "label": "South Korea (.kr)",
+   "definite": 17,
+   "blocked": 7,
+   "share": 41.18
+  },
+  {
+   "set": "cc-ca",
+   "label": "Canada (.ca)",
+   "definite": 22,
+   "blocked": 8,
+   "share": 36.36
+  },
+  {
+   "set": "cc-fr",
+   "label": "France (.fr)",
+   "definite": 102,
+   "blocked": 37,
+   "share": 36.27
+  },
+  {
+   "set": "cc-es",
+   "label": "Spain (.es)",
+   "definite": 56,
+   "blocked": 20,
+   "share": 35.71
+  },
+  {
+   "set": "cc-mx",
+   "label": "Mexico (.mx)",
+   "definite": 26,
+   "blocked": 9,
+   "share": 34.62
+  },
+  {
+   "set": "cc-it",
+   "label": "Italy (.it)",
+   "definite": 92,
+   "blocked": 28,
+   "share": 30.43
+  },
+  {
+   "set": "cc-tr",
+   "label": "Türkiye (.tr)",
+   "definite": 31,
+   "blocked": 9,
+   "share": 29.03
+  },
+  {
+   "set": "cc-pl",
+   "label": "Poland (.pl)",
+   "definite": 69,
+   "blocked": 20,
+   "share": 28.99
+  },
+  {
+   "set": "cc-tw",
+   "label": "Taiwan (.tw)",
+   "definite": 12,
+   "blocked": 3,
+   "share": 25
+  },
+  {
+   "set": "cc-gr",
+   "label": "Greece (.gr)",
+   "definite": 26,
+   "blocked": 6,
+   "share": 23.08
+  },
+  {
+   "set": "cc-ar",
+   "label": "Argentina (.ar)",
+   "definite": 32,
+   "blocked": 6,
+   "share": 18.75
+  },
+  {
+   "set": "cc-cl",
+   "label": "Chile (.cl)",
+   "definite": 16,
+   "blocked": 3,
+   "share": 18.75
+  },
+  {
+   "set": "cc-jp",
+   "label": "Japan (.jp)",
+   "definite": 166,
+   "blocked": 29,
+   "share": 17.47
+  },
+  {
+   "set": "cc-hu",
+   "label": "Hungary (.hu)",
+   "definite": 25,
+   "blocked": 4,
+   "share": 16
+  },
+  {
+   "set": "cc-ro",
+   "label": "Romania (.ro)",
+   "definite": 13,
+   "blocked": 2,
+   "share": 15.38
+  },
+  {
+   "set": "cc-my",
+   "label": "Malaysia (.my)",
+   "definite": 13,
+   "blocked": 2,
+   "share": 15.38
+  },
+  {
+   "set": "cc-pe",
+   "label": "Peru (.pe)",
+   "definite": 13,
+   "blocked": 2,
+   "share": 15.38
+  },
+  {
+   "set": "cc-vn",
+   "label": "Vietnam (.vn)",
+   "definite": 21,
+   "blocked": 3,
+   "share": 14.29
+  },
+  {
+   "set": "cc-id",
+   "label": "Indonesia (.id)",
+   "definite": 23,
+   "blocked": 3,
+   "share": 13.04
+  },
+  {
+   "set": "cc-za",
+   "label": "South Africa (.za)",
+   "definite": 16,
+   "blocked": 2,
+   "share": 12.5
+  },
+  {
+   "set": "cc-cz",
+   "label": "Czechia (.cz)",
+   "definite": 33,
+   "blocked": 4,
+   "share": 12.12
+  },
+  {
+   "set": "cc-br",
+   "label": "Brazil (.br)",
+   "definite": 102,
+   "blocked": 11,
+   "share": 10.78
+  },
+  {
+   "set": "cc-in",
+   "label": "India (.in)",
+   "definite": 96,
+   "blocked": 10,
+   "share": 10.42
+  },
+  {
+   "set": "cc-ru",
+   "label": "Russia (.ru)",
+   "definite": 79,
+   "blocked": 8,
+   "share": 10.13
+  },
+  {
+   "set": "cc-ir",
+   "label": "Iran (.ir)",
+   "definite": 30,
+   "blocked": 0,
+   "share": 0
+  },
+  {
+   "set": "cc-ua",
+   "label": "Ukraine (.ua)",
+   "definite": 16,
+   "blocked": 0,
+   "share": 0
+  },
+  {
+   "set": "cc-pk",
+   "label": "Pakistan (.pk)",
+   "definite": 9,
+   "blocked": 0,
+   "share": 0
+  }
+ ],
+ "hypotheses": {
+  "A1": {
+   "measure": "share of top-10,000 origins with a definite reading that declare __usage_ai-training",
+   "value_pct": 1,
+   "count": 49,
+   "of": 4893,
+   "verdict": "REFUTED"
+  },
+  "A2": {
+   "measure": "share of top-10,000 origins with a definite reading that block GPTBot from the home page",
+   "value_pct": 22.11,
+   "count": 1082,
+   "of": 4893,
+   "verdict": "CONFIRMED"
+  },
+  "A3": {
+   "measure": "top-10,000 origins declaring Content-Signal vs declaring __usage_ai-training",
+   "content_signal": 351,
+   "usage_token": 49,
+   "verdict": "CONFIRMED"
+  },
+  "A4": {
+   "measure": "highest and lowest share of origins blocking GPTBot among the 32 country samples",
+   "highest": {
+    "set": "cc-au",
+    "label": "Australia (.au)",
+    "definite": 15,
+    "blocked": 9,
+    "share": 60
+   },
+   "lowest": {
+    "set": "cc-pk",
+    "label": "Pakistan (.pk)",
+    "definite": 9,
+    "blocked": 0,
+    "share": 0
+   },
+   "ratio": null,
+   "verdict": "CONFIRMED"
+  },
+  "A5": {
+   "measure": "among top-10,000 origins blocking GPTBot by name, share that also block OAI-SearchBot",
+   "value_pct": 26.99,
+   "count": 247,
+   "of": 915,
+   "verdict": "CONFIRMED"
+  },
+  "A6": {
+   "measure": "share of top-10,000 origins (answering /llms.txt with a definite status) that serve a valid llms.txt",
+   "value_pct": 11.57,
+   "count": 450,
+   "of": 3891,
+   "verdict": "REFUTED"
+  }
+ },
+ "files": {
+  "csv": "/data/readable-web-atlas-2026-12-05.csv",
+  "about": "/data/readable-web-atlas-2026-12-05.about.json",
+  "csv_bytes": 3021206
+ },
+ "columns": [
+  "origin",
+  "rank_bucket",
+  "sets",
+  "fetched_at",
+  "robots_status",
+  "reading",
+  "redirected_to_host",
+  "bytes",
+  "groups",
+  "closed_to_all",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "meta-externalagent",
+  "CCBot",
+  "DuckAssistBot",
+  "Amazonbot",
+  "Googlebot",
+  "Bingbot",
+  "Applebot",
+  "usage_ai_training",
+  "content_signal_search",
+  "content_signal_ai_input",
+  "content_signal_ai_train",
+  "content_usage_train_ai",
+  "content_usage_ai_use",
+  "content_usage_search",
+  "sitemap_lines",
+  "llms_txt_valid",
+  "named_tokens",
+  "tokens_blocked_by_name"
+ ]
+}
