@@ -164,3 +164,27 @@ independent review of the code (not after looking at results):
   our reader was refused, not that crawlers are.
 - An HTML page served at /robots.txt now counts as "cannot tell" (it is often a block or challenge
   page shown to our reader). A real robots.txt served with an HTML content type is now read.
+
+### 2026-12-05 — Results of block A (first collection that passes the quality rule)
+
+Source: run 47536695931 of the workflow "Atlas collect", 5 December 2026 from 16:31 to 16:57
+Europe/Paris, 4 runners, user agent `ReadableWebAtlas/1.0 (open research on robots.txt)`.
+Raw file: `data/raw/atlas-2026-12-05.jsonl.gz` (checksum in `data/raw/SHA256SUMS`). Frozen
+verdicts: `data/results-first-collection.json`. Quality: 1,060 of 17,422 origins (6.08%) gave a
+network error, under the 20% limit. World top-10,000 list: 9,969 origins, 7,865 with a definite
+reading. All numbers below are [measured] from that file.
+
+- **A1 — CONFIRMED.** 59 of 7,865 (0.75%) declare the `__usage_ai-training` token. Limit: under 1%.
+- **A2 — CONFIRMED.** 1,722 of 7,865 (21.89%) block GPTBot from their home page. Limit: over 15%.
+- **A3 — CONFIRMED.** 584 origins declare `Content-Signal`, 59 declare the token.
+- **A4 — CONFIRMED.** Highest: Germany (.de), 97 of 260 (37.31%). Lowest: Iran (.ir), 0 of 163
+  (0%). The ratio is not defined when the lowest share is 0; the rule written for that case
+  (any positive highest share) applies.
+- **A5 — CONFIRMED.** Of 1,379 origins that block GPTBot by name, 355 (25.74%) also block
+  OAI-SearchBot. Limit: under 50%.
+- **A6 — CONFIRMED, narrowly.** 708 of 7,650 (9.25%) serve a valid `/llms.txt`. Limit: under 10%.
+
+For the record: the refused collection (run 47480353663) would have given A1 and A6 as
+REFUTED (1.00% and 11.57%). Its readings came mostly from the sites read first, before its runner
+lost the network, so it was not a fair sample; that is why the quality rule exists. Its files are
+in `data/raw-refused/`.
