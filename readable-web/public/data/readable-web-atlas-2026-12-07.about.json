@@ -1,9 +1,9 @@
 {
  "name": "Readable Web Atlas",
- "collected": "2026-12-05",
+ "collected": "2026-12-07",
  "license": "CC BY-SA 4.0",
  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
- "cite_as": "Readable Web Atlas, collection of 2026-12-05, https://github.com/haynbroit-alt/ai-crawler-check",
+ "cite_as": "Readable Web Atlas, collection of 2026-12-07, https://github.com/haynbroit-alt/ai-crawler-check",
  "site_list": {
   "source": "Chrome UX Report (CrUX) popularity rank, as cached by https://github.com/zakird/crux-top-lists",
   "source_file": "data/global/202610.csv.gz",
@@ -154,27 +154,27 @@
   }
  },
  "run": {
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "yyyymm": "202610",
-  "started": "2026-12-05T15:31:36.810Z",
-  "finished": "2026-12-05T15:57:09.523Z",
+  "started": "2026-12-07T13:13:35.673Z",
+  "finished": "2026-12-07T13:41:29.544Z",
   "origins": 17422,
   "kinds": {
-   "parsed": 11744,
-   "html_not_robots": 759,
-   "no_file": 1739,
-   "access_denied": 1961,
-   "network_error": 1060,
-   "server_error": 77,
-   "other_4xx": 82
+   "parsed": 11738,
+   "html_not_robots": 756,
+   "no_file": 1752,
+   "access_denied": 1965,
+   "network_error": 1044,
+   "server_error": 83,
+   "other_4xx": 84
   },
-  "first_pass_network_errors": 1299,
+  "first_pass_network_errors": 1234,
   "user_agent": "ReadableWebAtlas/1.0 (open research on robots.txt)",
   "concurrency": 32,
   "timeout_ms": 12000,
   "shard": null,
   "runner": "GitHub Actions hosted runner",
-  "run_id": "47536695931",
+  "run_id": "47828212538",
   "node": "v22.23.5",
   "shards": 4
  },
@@ -225,5 +225,5 @@
   "": "no definite reading of robots.txt for this origin"
  },
  "rows": 17422,
- "csv": "readable-web-atlas-2026-12-05.csv"
+ "csv": "readable-web-atlas-2026-12-07.csv"
 }
