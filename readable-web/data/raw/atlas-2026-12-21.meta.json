@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-21",
+ "yyyymm": "202610",
+ "started": "2026-12-21T10:27:26.462Z",
+ "finished": "2026-12-21T10:56:54.330Z",
+ "origins": 17422,
+ "kinds": {
+  "parsed": 11575,
+  "html_not_robots": 783,
+  "no_file": 1694,
+  "access_denied": 2062,
+  "network_error": 1140,
+  "server_error": 103,
+  "other_4xx": 65
+ },
+ "first_pass_network_errors": 1358,
+ "user_agent": "ReadableWebAtlas/1.0 (open research on robots.txt)",
+ "concurrency": 32,
+ "timeout_ms": 12000,
+ "shard": null,
+ "runner": "GitHub Actions hosted runner",
+ "run_id": "50780305636",
+ "node": "v22.24.0",
+ "shards": 4
+}
